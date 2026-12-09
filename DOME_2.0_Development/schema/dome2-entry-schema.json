@@ -1,0 +1,3097 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/BioComputingUP/dome-schema/DOME_2.0_Development/schema/dome2-entry-schema.json",
+  "title": "DOME 2.0 entry — 108 review-form questions",
+  "description": "Answers to the 108 DOME 2.0 questions exactly as sent in the review Google Forms. Keys are the form's question IDs. Data is answered per dataset, Optimisation and Model per model component, Evaluation once. Empty values ('' / null / []) mean not yet answered.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "data",
+    "optimisation",
+    "model",
+    "evaluation"
+  ],
+  "properties": {
+    "_comment": {
+      "type": "string"
+    },
+    "data": {
+      "description": "D – Data. Guidelines for ensuring the integrity, provenance and reusability of the data used for pretraining, training and evaluation. [per dataset consideration] One item per dataset.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "D1.1",
+          "D1.2",
+          "D1.3",
+          "D1.4",
+          "D1.5",
+          "D1.6",
+          "D1.7",
+          "D1.8",
+          "D1.9",
+          "D1.10",
+          "D1.11",
+          "D1.12",
+          "D2.1",
+          "D2.2",
+          "D2.3",
+          "D2.4",
+          "D2.5",
+          "D2.6",
+          "D2.7",
+          "D3.1",
+          "D3.2",
+          "D3.3",
+          "D3.4",
+          "D3.5",
+          "D3.6",
+          "D4.1",
+          "D4.2",
+          "D4.3",
+          "D4.4",
+          "D4.5",
+          "D4.6",
+          "D5.1",
+          "D5.2",
+          "D5.3",
+          "D5.4",
+          "D5.5"
+        ],
+        "properties": {
+          "D1.1": {
+            "title": "Dataset name and persistent identifier",
+            "description": "Answer format: TEXT + URL/ID",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "TEXT",
+              "URL/ID"
+            ],
+            "properties": {
+              "TEXT": {
+                "type": "string"
+              },
+              "URL/ID": {
+                "type": "string"
+              }
+            }
+          },
+          "D1.2": {
+            "title": "What role(s) does this dataset play?",
+            "description": "Answer format: VOCAB. Options: Pretraining · Training · Fine-tuning · Validation/tuning · Internal test · External/independent test · RL environment/simulator · Benchmark · Reference for biological validation",
+            "anyOf": [
+              {
+                "enum": [
+                  "Pretraining",
+                  "Training",
+                  "Fine-tuning",
+                  "Validation/tuning",
+                  "Internal test",
+                  "External/independent test",
+                  "RL environment/simulator",
+                  "Benchmark",
+                  "Reference for biological validation",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Pretraining",
+                    "Training",
+                    "Fine-tuning",
+                    "Validation/tuning",
+                    "Internal test",
+                    "External/independent test",
+                    "RL environment/simulator",
+                    "Benchmark",
+                    "Reference for biological validation"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D1.3": {
+            "title": "What is the source of the data?",
+            "description": "Answer format: VOCAB. Options: Direct experiment · Manual curation · Public database · Publication · Simulation/synthetic · Output of another model · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "Direct experiment",
+                  "Manual curation",
+                  "Public database",
+                  "Publication",
+                  "Simulation/synthetic",
+                  "Output of another model",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Direct experiment",
+                    "Manual curation",
+                    "Public database",
+                    "Publication",
+                    "Simulation/synthetic",
+                    "Output of another model",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D1.4": {
+            "title": "If the data comes from a database, which database and which release/version or download date?",
+            "description": "Answer format: TEXT + version/date",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "TEXT",
+              "version/date"
+            ],
+            "properties": {
+              "TEXT": {
+                "type": "string"
+              },
+              "version/date": {
+                "type": "string"
+              }
+            }
+          },
+          "D1.5": {
+            "title": "Are the assay/measurement technique and protocol described?",
+            "description": "Answer format: BOOL + URL/ID to the protocol",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "BOOL",
+              "URL/ID to the protocol"
+            ],
+            "properties": {
+              "BOOL": {
+                "enum": [
+                  "Yes",
+                  "No",
+                  ""
+                ]
+              },
+              "URL/ID to the protocol": {
+                "type": "string"
+              }
+            }
+          },
+          "D1.6": {
+            "title": "What is the data type/format?",
+            "description": "Answer format: VOCAB",
+            "type": "string"
+          },
+          "D1.7": {
+            "title": "Has the dataset been used before?",
+            "description": "Answer format: VOCAB. Options: New in this study · Previously published · Recognised community benchmark (name it)",
+            "anyOf": [
+              {
+                "enum": [
+                  "New in this study",
+                  "Previously published",
+                  "Recognised community benchmark (name it)",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "New in this study",
+                    "Previously published",
+                    "Recognised community benchmark (name it)"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D1.8": {
+            "title": "Is the data hierarchically structured?",
+            "description": "Answer format: BOOL. If yes: ordered list of levels (e.g. patient > block > slide > FOV > tile > cell)",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "BOOL",
+              "If yes: ordered list of levels"
+            ],
+            "properties": {
+              "BOOL": {
+                "enum": [
+                  "Yes",
+                  "No",
+                  ""
+                ]
+              },
+              "If yes: ordered list of levels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "D1.9": {
+            "title": "For multi-site or multimodal data, which technical covariates were recorded?",
+            "description": "Answer format: VOCAB. Options: Site · Instrument/scanner · Batch · Staining · Fixation",
+            "anyOf": [
+              {
+                "enum": [
+                  "Site",
+                  "Instrument/scanner",
+                  "Batch",
+                  "Staining",
+                  "Fixation",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Site",
+                    "Instrument/scanner",
+                    "Batch",
+                    "Staining",
+                    "Fixation"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D1.10": {
+            "title": "For RL, what is the source and version of the environment or simulator?",
+            "description": "Answer format: TEXT + URL/ID",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "TEXT",
+              "URL/ID"
+            ],
+            "properties": {
+              "TEXT": {
+                "type": "string"
+              },
+              "URL/ID": {
+                "type": "string"
+              }
+            }
+          },
+          "D1.11": {
+            "title": "For pretraining data, are the corpus composition and filtering reported (e.g. taxonomic composition, redundancy filtering, tokenisation)?",
+            "description": "Answer format: BOOL + TEXT",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "BOOL",
+              "TEXT"
+            ],
+            "properties": {
+              "BOOL": {
+                "enum": [
+                  "Yes",
+                  "No",
+                  ""
+                ]
+              },
+              "TEXT": {
+                "type": "string"
+              }
+            }
+          },
+          "D1.12": {
+            "title": "Is there a link to machine-readable dataset metadata?",
+            "description": "Answer format: URL/ID. Type: Croissant · RO-Crate · Other",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "URL/ID",
+              "Type"
+            ],
+            "properties": {
+              "URL/ID": {
+                "type": "string"
+              },
+              "Type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Croissant",
+                      "RO-Crate",
+                      "Other",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "Croissant",
+                        "RO-Crate",
+                        "Other"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              }
+            }
+          },
+          "D2.1": {
+            "title": "How many data points are there, and what is one data point?",
+            "description": "Answer format: NUM + VOCAB. Units: Sequence · Structure · Sample · Patient · Cell · Image · Tile · Molecule · Episode/trajectory · Token · Other",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "NUM",
+              "Units"
+            ],
+            "properties": {
+              "NUM": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "Units": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Sequence",
+                      "Structure",
+                      "Sample",
+                      "Patient",
+                      "Cell",
+                      "Image",
+                      "Tile",
+                      "Molecule",
+                      "Episode/trajectory",
+                      "Token",
+                      "Other",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "Sequence",
+                        "Structure",
+                        "Sample",
+                        "Patient",
+                        "Cell",
+                        "Image",
+                        "Tile",
+                        "Molecule",
+                        "Episode/trajectory",
+                        "Token",
+                        "Other"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              }
+            }
+          },
+          "D2.2": {
+            "title": "What is the label status?",
+            "description": "Answer format: VOCAB. Options: Fully labelled · Partially labelled · Weak/bag-level labels · Unlabelled · Reward signal only",
+            "anyOf": [
+              {
+                "enum": [
+                  "Fully labelled",
+                  "Partially labelled",
+                  "Weak/bag-level labels",
+                  "Unlabelled",
+                  "Reward signal only",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Fully labelled",
+                    "Partially labelled",
+                    "Weak/bag-level labels",
+                    "Unlabelled",
+                    "Reward signal only"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D2.3": {
+            "title": "How many data points are labelled and how many unlabelled?",
+            "description": "Answer format: NUM, NUM",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "NUM (labelled)",
+              "NUM (unlabelled)"
+            ],
+            "properties": {
+              "NUM (labelled)": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "NUM (unlabelled)": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "D2.4": {
+            "title": "What type is the target?",
+            "description": "Answer format: VOCAB. Options: Categorical · Continuous · Structured (sequence/structure/graph) · None",
+            "anyOf": [
+              {
+                "enum": [
+                  "Categorical",
+                  "Continuous",
+                  "Structured (sequence/structure/graph)",
+                  "None",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Categorical",
+                    "Continuous",
+                    "Structured (sequence/structure/graph)",
+                    "None"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D2.5": {
+            "title": "If the target is categorical, how many classes are there and how many points are in each?",
+            "description": "Answer format: TABLE (class → N)",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "class": {
+                  "type": "string"
+                },
+                "N": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "D2.6": {
+            "title": "If the target is continuous, how many values are there, and what are the range and distribution?",
+            "description": "Answer format: NUM + TEXT",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "NUM",
+              "TEXT"
+            ],
+            "properties": {
+              "NUM": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "TEXT": {
+                "type": "string"
+              }
+            }
+          },
+          "D2.7": {
+            "title": "How were the labels or ground truth obtained?",
+            "description": "Answer format: VOCAB. Options: Experimental measurement · Expert annotation · Database annotation · Computational prediction · Proxy/derived label",
+            "anyOf": [
+              {
+                "enum": [
+                  "Experimental measurement",
+                  "Expert annotation",
+                  "Database annotation",
+                  "Computational prediction",
+                  "Proxy/derived label",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Experimental measurement",
+                    "Expert annotation",
+                    "Database annotation",
+                    "Computational prediction",
+                    "Proxy/derived label"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D3.1": {
+            "title": "How was the data partitioned?",
+            "description": "Answer format: VOCAB. Options: Fixed train/(val)/test · Cross-validation only · Nested CV · Train + external test · Temporal split · No partition (all data used, e.g. clustering) · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "Fixed train/(val)/test",
+                  "Cross-validation only",
+                  "Nested CV",
+                  "Train + external test",
+                  "Temporal split",
+                  "No partition (all data used, e.g. clustering)",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Fixed train/(val)/test",
+                    "Cross-validation only",
+                    "Nested CV",
+                    "Train + external test",
+                    "Temporal split",
+                    "No partition (all data used, e.g. clustering)",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D3.2": {
+            "title": "How large is each partition?",
+            "description": "Answer format: TABLE (partition → N)",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "partition": {
+                  "type": "string"
+                },
+                "N": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "D3.3": {
+            "title": "Was a separate validation/tuning set used?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "D3.4": {
+            "title": "At what unit or level was the split made?",
+            "description": "Answer format: VOCAB. Options: Data point · Sample · Patient/individual · Sequence/structure cluster · Chromosome/genomic region · Site/batch · Time · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "Data point",
+                  "Sample",
+                  "Patient/individual",
+                  "Sequence/structure cluster",
+                  "Chromosome/genomic region",
+                  "Site/batch",
+                  "Time",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Data point",
+                    "Sample",
+                    "Patient/individual",
+                    "Sequence/structure cluster",
+                    "Chromosome/genomic region",
+                    "Site/batch",
+                    "Time",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D3.5": {
+            "title": "What splitting strategy was used?",
+            "description": "Answer format: VOCAB. Options: Random · Stratified · Grouped · Similarity-clustered · Temporal · Site/batch hold-out · Scaffold · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "Random",
+                  "Stratified",
+                  "Grouped",
+                  "Similarity-clustered",
+                  "Temporal",
+                  "Site/batch hold-out",
+                  "Scaffold",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Random",
+                    "Stratified",
+                    "Grouped",
+                    "Similarity-clustered",
+                    "Temporal",
+                    "Site/batch hold-out",
+                    "Scaffold",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D3.6": {
+            "title": "Were the data distributions across partitions compared?",
+            "description": "Answer format: VOCAB. Options: Compared and plotted · Compared, not plotted · Not reported",
+            "anyOf": [
+              {
+                "enum": [
+                  "Compared and plotted",
+                  "Compared, not plotted",
+                  "Not reported",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Compared and plotted",
+                    "Compared, not plotted",
+                    "Not reported"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D4.1": {
+            "title": "Are the partitions independent at the unit given in D3.4?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "D4.2": {
+            "title": "How was redundancy reduced, and at what threshold?",
+            "description": "Answer format: VOCAB + NUM (%). Options: Sequence-identity clustering (e.g. MMseqs2/CD-HIT) · Structural similarity · Scaffold · De-duplication · None · Other",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "VOCAB",
+              "NUM (%)"
+            ],
+            "properties": {
+              "VOCAB": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Sequence-identity clustering (e.g. MMseqs2/CD-HIT)",
+                      "Structural similarity",
+                      "Scaffold",
+                      "De-duplication",
+                      "None",
+                      "Other",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "Sequence-identity clustering (e.g. MMseqs2/CD-HIT)",
+                        "Structural similarity",
+                        "Scaffold",
+                        "De-duplication",
+                        "None",
+                        "Other"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "NUM (%)": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "D4.3": {
+            "title": "Was overlap between the test data and the training data of any upstream or pretrained model checked?",
+            "description": "Answer format: BOOL + TEXT (method)",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "BOOL",
+              "TEXT (method)"
+            ],
+            "properties": {
+              "BOOL": {
+                "enum": [
+                  "Yes",
+                  "No",
+                  ""
+                ]
+              },
+              "TEXT (method)": {
+                "type": "string"
+              }
+            }
+          },
+          "D4.4": {
+            "title": "Was temporal leakage controlled (e.g. test data released after the training data cut-off)?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "D4.5": {
+            "title": "Were technical covariates checked for confounding with labels or partitions?",
+            "description": "Answer format: VOCAB. Options: Checked, not confounded · Checked, confounded and mitigated · Not checked",
+            "anyOf": [
+              {
+                "enum": [
+                  "Checked, not confounded",
+                  "Checked, confounded and mitigated",
+                  "Not checked",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Checked, not confounded",
+                    "Checked, confounded and mitigated",
+                    "Not checked"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D4.6": {
+            "title": "How does the distribution compare with previously published ML datasets?",
+            "description": "Answer format: TEXT",
+            "type": "string"
+          },
+          "D5.1": {
+            "title": "Is the data released?",
+            "description": "Answer format: VOCAB. Options: Public · Public, controlled access (e.g. EGA) · On request · Restricted (TRE/SPE) · Not released",
+            "anyOf": [
+              {
+                "enum": [
+                  "Public",
+                  "Public, controlled access (e.g. EGA)",
+                  "On request",
+                  "Restricted (TRE/SPE)",
+                  "Not released",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Public",
+                    "Public, controlled access (e.g. EGA)",
+                    "On request",
+                    "Restricted (TRE/SPE)",
+                    "Not released"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "D5.2": {
+            "title": "Are the exact partitions (splits) released?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "D5.3": {
+            "title": "Where is it released?",
+            "description": "Answer format: URL/ID",
+            "type": "string"
+          },
+          "D5.4": {
+            "title": "Under what licence?",
+            "description": "Answer format: SPDX/other fixed selection",
+            "type": "string"
+          },
+          "D5.5": {
+            "title": "Does every entry have a unique, stable ID so that predictions can be mapped back to it?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "D1.3": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "Public database"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "enum": [
+                          "Public database"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "D1.4": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "TEXT",
+                    "version/date"
+                  ],
+                  "properties": {
+                    "TEXT": {
+                      "const": ""
+                    },
+                    "version/date": {
+                      "const": ""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "D1.2": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "Pretraining"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "enum": [
+                          "Pretraining"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "D1.11": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "BOOL",
+                    "TEXT"
+                  ],
+                  "properties": {
+                    "BOOL": {
+                      "const": ""
+                    },
+                    "TEXT": {
+                      "const": ""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "D2.4": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "Categorical"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "enum": [
+                          "Categorical"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "D2.5": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "D2.4": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "Continuous"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "enum": [
+                          "Continuous"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "D2.6": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "NUM",
+                    "TEXT"
+                  ],
+                  "properties": {
+                    "NUM": {
+                      "type": "null"
+                    },
+                    "TEXT": {
+                      "const": ""
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "D1.8": {
+                  "properties": {
+                    "BOOL": {
+                      "const": "Yes"
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "D1.8": {
+                  "properties": {
+                    "If yes: ordered list of levels": {
+                      "maxItems": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "optimisation": {
+      "description": "O – Optimisation. Guidelines for ensuring transparent and robust training of each model component. One item per model component.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "O1.1",
+          "O1.2",
+          "O1.3",
+          "O1.4",
+          "O1.5",
+          "O2.1",
+          "O2.2",
+          "O2.3",
+          "O2.4",
+          "O2.5",
+          "O3.1",
+          "O3.2",
+          "O3.3",
+          "O3.4",
+          "O3.5",
+          "O4.1",
+          "O4.2",
+          "O4.3",
+          "O4.4",
+          "O4.5",
+          "O5.1",
+          "O5.2",
+          "O5.3",
+          "O6.1",
+          "O6.2",
+          "O7.1",
+          "O8.1",
+          "O8.2",
+          "O9.1",
+          "O9.2"
+        ],
+        "properties": {
+          "O1.1": {
+            "title": "Component ID and its role in the pipeline",
+            "description": "Answer format: TEXT",
+            "type": "string"
+          },
+          "O1.2": {
+            "title": "What is the algorithm class?",
+            "description": "Answer format: VOCAB (ontology TBD). Options: Linear/logistic · Tree ensemble · SVM · kNN · CNN · RNN/LSTM · Transformer · GNN · Autoencoder/VAE · Diffusion · GAN · Clustering (k-means/hierarchical/Leiden/GMM) · Matrix factorisation/PCA · RL algorithm (policy-gradient/Q-learning/PPO) · LLM · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "Linear/logistic",
+                  "Tree ensemble",
+                  "SVM",
+                  "kNN",
+                  "CNN",
+                  "RNN/LSTM",
+                  "Transformer",
+                  "GNN",
+                  "Autoencoder/VAE",
+                  "Diffusion",
+                  "GAN",
+                  "Clustering (k-means/hierarchical/Leiden/GMM)",
+                  "Matrix factorisation/PCA",
+                  "RL algorithm (policy-gradient/Q-learning/PPO)",
+                  "LLM",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Linear/logistic",
+                    "Tree ensemble",
+                    "SVM",
+                    "kNN",
+                    "CNN",
+                    "RNN/LSTM",
+                    "Transformer",
+                    "GNN",
+                    "Autoencoder/VAE",
+                    "Diffusion",
+                    "GAN",
+                    "Clustering (k-means/hierarchical/Leiden/GMM)",
+                    "Matrix factorisation/PCA",
+                    "RL algorithm (policy-gradient/Q-learning/PPO)",
+                    "LLM",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O1.3": {
+            "title": "Is the algorithm new?",
+            "description": "Answer format: VOCAB. Options: Established · Modified existing · New",
+            "anyOf": [
+              {
+                "enum": [
+                  "Established",
+                  "Modified existing",
+                  "New",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Established",
+                    "Modified existing",
+                    "New"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O1.4": {
+            "title": "If new or modified, why was it chosen over established alternatives?",
+            "description": "Answer format: TEXT",
+            "type": "string"
+          },
+          "O1.5": {
+            "title": "Which framework/library and version were used?",
+            "description": "Answer format: TEXT (e.g. PyTorch 2.x, scikit-learn 1.x)",
+            "type": "string"
+          },
+          "O2.1": {
+            "title": "Does this component take outputs of other models as input (predictions, embeddings, predicted structures)?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "O2.2": {
+            "title": "For each upstream model: name, version/checkpoint, layer used and embedding dimension",
+            "description": "Answer format: TABLE",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "version/checkpoint": {
+                  "type": "string"
+                },
+                "layer used": {
+                  "type": "string"
+                },
+                "embedding dimension": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "O2.3": {
+            "title": "If a closed/commercial API model was used, give its exact identifier and access date",
+            "description": "Answer format: TEXT + date",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "TEXT",
+              "date"
+            ],
+            "properties": {
+              "TEXT": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              }
+            }
+          },
+          "O2.4": {
+            "title": "How was the pretrained model adapted?",
+            "description": "Answer format: VOCAB. Options: Zero-shot · Few-shot/in-context · Frozen embeddings + new head (linear probe) · Partial fine-tuning · Full fine-tuning · Parameter-efficient (e.g. LoRA) · Continued pretraining",
+            "anyOf": [
+              {
+                "enum": [
+                  "Zero-shot",
+                  "Few-shot/in-context",
+                  "Frozen embeddings + new head (linear probe)",
+                  "Partial fine-tuning",
+                  "Full fine-tuning",
+                  "Parameter-efficient (e.g. LoRA)",
+                  "Continued pretraining",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Zero-shot",
+                    "Few-shot/in-context",
+                    "Frozen embeddings + new head (linear probe)",
+                    "Partial fine-tuning",
+                    "Full fine-tuning",
+                    "Parameter-efficient (e.g. LoRA)",
+                    "Continued pretraining"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O2.5": {
+            "title": "Is the similarity between the source and target domains described?",
+            "description": "Answer format: VOCAB. Options: Quantified · Described qualitatively · Not reported",
+            "anyOf": [
+              {
+                "enum": [
+                  "Quantified",
+                  "Described qualitatively",
+                  "Not reported",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Quantified",
+                    "Described qualitatively",
+                    "Not reported"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O3.1": {
+            "title": "How was the input encoded?",
+            "description": "Answer format: VOCAB. Options: One-hot · k-mer · Physicochemical descriptors · Pretrained embedding · Learned end-to-end · Image patches · Graph · Tokenisation (specify) · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "One-hot",
+                  "k-mer",
+                  "Physicochemical descriptors",
+                  "Pretrained embedding",
+                  "Learned end-to-end",
+                  "Image patches",
+                  "Graph",
+                  "Tokenisation (specify)",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "One-hot",
+                    "k-mer",
+                    "Physicochemical descriptors",
+                    "Pretrained embedding",
+                    "Learned end-to-end",
+                    "Image patches",
+                    "Graph",
+                    "Tokenisation (specify)",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O3.2": {
+            "title": "Which preprocessing steps were applied?",
+            "description": "Answer format: VOCAB + TEXT. Options: Normalisation · Batch correction · Imputation · Filtering/QC · Augmentation · Dimensionality reduction · None",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "VOCAB",
+              "TEXT"
+            ],
+            "properties": {
+              "VOCAB": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Normalisation",
+                      "Batch correction",
+                      "Imputation",
+                      "Filtering/QC",
+                      "Augmentation",
+                      "Dimensionality reduction",
+                      "None",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "Normalisation",
+                        "Batch correction",
+                        "Imputation",
+                        "Filtering/QC",
+                        "Augmentation",
+                        "Dimensionality reduction",
+                        "None"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "TEXT": {
+                "type": "string"
+              }
+            }
+          },
+          "O3.3": {
+            "title": "Were preprocessing parameters fitted on training data only?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "O3.4": {
+            "title": "For multimodal input, what integration strategy was used, and how were missing modalities handled?",
+            "description": "Answer format: VOCAB + TEXT. Options: Early · Intermediate · Late fusion · Other",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "VOCAB",
+              "TEXT"
+            ],
+            "properties": {
+              "VOCAB": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Early",
+                      "Intermediate",
+                      "Late fusion",
+                      "Other",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "Early",
+                        "Intermediate",
+                        "Late fusion",
+                        "Other"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "TEXT": {
+                "type": "string"
+              }
+            }
+          },
+          "O3.5": {
+            "title": "What was the pretraining objective?",
+            "description": "Answer format: VOCAB + TEXT. Options: Masked modelling · Autoregressive · Contrastive · Reconstruction · Denoising · Other",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "VOCAB",
+              "TEXT"
+            ],
+            "properties": {
+              "VOCAB": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Masked modelling",
+                      "Autoregressive",
+                      "Contrastive",
+                      "Reconstruction",
+                      "Denoising",
+                      "Other",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "Masked modelling",
+                        "Autoregressive",
+                        "Contrastive",
+                        "Reconstruction",
+                        "Denoising",
+                        "Other"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              },
+              "TEXT": {
+                "type": "string"
+              }
+            }
+          },
+          "O4.1": {
+            "title": "How many parameters are there, total and trainable?",
+            "description": "Answer format: NUM, NUM",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "NUM (total)",
+              "NUM (trainable)"
+            ],
+            "properties": {
+              "NUM (total)": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "NUM (trainable)": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "O4.2": {
+            "title": "How were the architecture and hyperparameters selected?",
+            "description": "Answer format: VOCAB. Options: Defaults · Manual · Grid/random search · Bayesian/AutoML · Adopted from prior work",
+            "anyOf": [
+              {
+                "enum": [
+                  "Defaults",
+                  "Manual",
+                  "Grid/random search",
+                  "Bayesian/AutoML",
+                  "Adopted from prior work",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Defaults",
+                    "Manual",
+                    "Grid/random search",
+                    "Bayesian/AutoML",
+                    "Adopted from prior work"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O4.3": {
+            "title": "What structural hyperparameters were used (number of clusters, resolution, latent dimensions, number of PCs, perplexity/neighbours), and how were they chosen?",
+            "description": "Answer format: TEXT (values) + VOCAB (method). Methods: Default · Heuristic (e.g. elbow) · Internal index · Stability analysis · Biological prior",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "TEXT (values)",
+              "Methods"
+            ],
+            "properties": {
+              "TEXT (values)": {
+                "type": "string"
+              },
+              "Methods": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Default",
+                      "Heuristic (e.g. elbow)",
+                      "Internal index",
+                      "Stability analysis",
+                      "Biological prior",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "Default",
+                        "Heuristic (e.g. elbow)",
+                        "Internal index",
+                        "Stability analysis",
+                        "Biological prior"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              }
+            }
+          },
+          "O4.4": {
+            "title": "How is the reward function defined? Is it single- or multi-objective (e.g. binding + stability + toxicity)?",
+            "description": "Answer format: TEXT-L + VOCAB",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "TEXT-L",
+              "VOCAB"
+            ],
+            "properties": {
+              "TEXT-L": {
+                "type": "string"
+              },
+              "VOCAB": {
+                "type": "string"
+              }
+            }
+          },
+          "O4.5": {
+            "title": "What safeguards are in place against reward hacking (proxy reward diverging from the true biological objective)?",
+            "description": "Answer format: TEXT",
+            "type": "string"
+          },
+          "O5.1": {
+            "title": "How many input features are there (the embedding dimension, if embeddings are the input)?",
+            "description": "Answer format: NUM",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "O5.2": {
+            "title": "Was feature selection performed?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "O5.3": {
+            "title": "If yes, was it done on training data only?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "O6.1": {
+            "title": "Ratio of parameters and features to training points",
+            "description": "Not asked: calculated automatically. DERIVED from O4.1, O5.1 and D3.2; flags p ≫ N or f > 100"
+          },
+          "O6.2": {
+            "title": "How were overfitting and underfitting ruled out?",
+            "description": "Answer format: VOCAB. Options: Training/validation curves · Held-out performance gap · Regularisation · Early stopping · Augmentation · Not reported",
+            "anyOf": [
+              {
+                "enum": [
+                  "Training/validation curves",
+                  "Held-out performance gap",
+                  "Regularisation",
+                  "Early stopping",
+                  "Augmentation",
+                  "Not reported",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Training/validation curves",
+                    "Held-out performance gap",
+                    "Regularisation",
+                    "Early stopping",
+                    "Augmentation",
+                    "Not reported"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O7.1": {
+            "title": "Which overfitting-prevention techniques were used?",
+            "description": "Answer format: VOCAB. Options: Early stopping · Dropout · Weight decay/L1/L2 · Augmentation · Pruning · Ensembling · None",
+            "anyOf": [
+              {
+                "enum": [
+                  "Early stopping",
+                  "Dropout",
+                  "Weight decay/L1/L2",
+                  "Augmentation",
+                  "Pruning",
+                  "Ensembling",
+                  "None",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Early stopping",
+                    "Dropout",
+                    "Weight decay/L1/L2",
+                    "Augmentation",
+                    "Pruning",
+                    "Ensembling",
+                    "None"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O8.1": {
+            "title": "Were random seeds fixed and reported?",
+            "description": "Answer format: BOOL",
+            "enum": [
+              "Yes",
+              "No",
+              ""
+            ]
+          },
+          "O8.2": {
+            "title": "For federated learning: number of clients/sites, aggregation method, and heterogeneity across clients",
+            "description": "Answer format: NUM + VOCAB + TEXT",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "NUM",
+              "VOCAB",
+              "TEXT"
+            ],
+            "properties": {
+              "NUM": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "VOCAB": {
+                "type": "string"
+              },
+              "TEXT": {
+                "type": "string"
+              }
+            }
+          },
+          "O9.1": {
+            "title": "Are the hyperparameters and training schedule reported?",
+            "description": "Answer format: VOCAB. Options: Full config file · In paper/supplement · Partial · Not reported",
+            "anyOf": [
+              {
+                "enum": [
+                  "Full config file",
+                  "In paper/supplement",
+                  "Partial",
+                  "Not reported",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Full config file",
+                    "In paper/supplement",
+                    "Partial",
+                    "Not reported"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "O9.2": {
+            "title": "Where, and under what licence?",
+            "description": "Answer format: URL/ID + SPDX",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "URL/ID",
+              "SPDX"
+            ],
+            "properties": {
+              "URL/ID": {
+                "type": "string"
+              },
+              "SPDX": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "O1.3": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "Modified existing",
+                        "New"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "enum": [
+                          "Modified existing",
+                          "New"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "O1.4": {
+                  "const": ""
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "O5.2": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "Yes"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "contains": {
+                        "enum": [
+                          "Yes"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "O5.3": {
+                  "const": ""
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "model": {
+      "description": "M – Model. Guidelines for ensuring a comprehensive description and dissemination of the final model so others can reuse it. [per component] One item per model component.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "M1.1",
+          "M1.2",
+          "M1.3",
+          "M2.1",
+          "M2.2",
+          "M3.1",
+          "M3.2",
+          "M3.3",
+          "M4.1",
+          "M4.2",
+          "M4.3",
+          "M4.4",
+          "M4.5",
+          "M4.6",
+          "M4.7",
+          "M4.8"
+        ],
+        "properties": {
+          "M1.1": {
+            "title": "What explainability level does the model reach?",
+            "description": "Answer format: VOCAB (ordinal 0–5): 0 None · 1 Global feature importance · 2 Local, per-instance explanation (SHAP, attention, saliency) · 3 Validated against known biology · 4 Evaluated by experts for usefulness · 5 Drove a wet-lab or clinical follow-up that confirmed it",
+            "anyOf": [
+              {
+                "enum": [
+                  "0 None",
+                  "1 Global feature importance",
+                  "2 Local, per-instance explanation (SHAP, attention, saliency)",
+                  "3 Validated against known biology",
+                  "4 Evaluated by experts for usefulness",
+                  "5 Drove a wet-lab or clinical follow-up that confirmed it",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "0 None",
+                    "1 Global feature importance",
+                    "2 Local, per-instance explanation (SHAP, attention, saliency)",
+                    "3 Validated against known biology",
+                    "4 Evaluated by experts for usefulness",
+                    "5 Drove a wet-lab or clinical follow-up that confirmed it"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M1.2": {
+            "title": "Which explanation method(s) were used?",
+            "description": "Answer format: VOCAB. Options: Inherently interpretable · SHAP · Integrated gradients · Attention analysis · Saliency · LIME · Embedding probing · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "Inherently interpretable",
+                  "SHAP",
+                  "Integrated gradients",
+                  "Attention analysis",
+                  "Saliency",
+                  "LIME",
+                  "Embedding probing",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Inherently interpretable",
+                    "SHAP",
+                    "Integrated gradients",
+                    "Attention analysis",
+                    "Saliency",
+                    "LIME",
+                    "Embedding probing",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M1.3": {
+            "title": "Where is an example shown (figure or section)?",
+            "description": "Answer format: TEXT",
+            "type": "string"
+          },
+          "M2.1": {
+            "title": "What does the model output?",
+            "description": "Answer format: VOCAB. Options: Class label · Class probability/score · Continuous value · Cluster assignment · Embedding · 3D structure · Generated sequence/molecule · Segmentation mask · Action/policy · Text",
+            "anyOf": [
+              {
+                "enum": [
+                  "Class label",
+                  "Class probability/score",
+                  "Continuous value",
+                  "Cluster assignment",
+                  "Embedding",
+                  "3D structure",
+                  "Generated sequence/molecule",
+                  "Segmentation mask",
+                  "Action/policy",
+                  "Text",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Class label",
+                    "Class probability/score",
+                    "Continuous value",
+                    "Cluster assignment",
+                    "Embedding",
+                    "3D structure",
+                    "Generated sequence/molecule",
+                    "Segmentation mask",
+                    "Action/policy",
+                    "Text"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M2.2": {
+            "title": "Does the model give per-prediction uncertainty, and is it calibrated?",
+            "description": "Answer format: VOCAB. Options: Calibrated and assessed · Provided, not calibrated · Not provided",
+            "anyOf": [
+              {
+                "enum": [
+                  "Calibrated and assessed",
+                  "Provided, not calibrated",
+                  "Not provided",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Calibrated and assessed",
+                    "Provided, not calibrated",
+                    "Not provided"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M3.1": {
+            "title": "How long does a representative prediction take, and on what hardware?",
+            "description": "Answer format: NUM + unit + VOCAB. Hardware: CPU desktop · Single GPU · Multi-GPU/HPC · Cloud API",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "NUM",
+              "unit",
+              "Hardware"
+            ],
+            "properties": {
+              "NUM": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "Hardware": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "CPU desktop",
+                      "Single GPU",
+                      "Multi-GPU/HPC",
+                      "Cloud API",
+                      ""
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "CPU desktop",
+                        "Single GPU",
+                        "Multi-GPU/HPC",
+                        "Cloud API"
+                      ]
+                    },
+                    "uniqueItems": true
+                  }
+                ]
+              }
+            }
+          },
+          "M3.2": {
+            "title": "What compute did training need (hardware and GPU-hours)?",
+            "description": "Answer format: TEXT + NUM",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "TEXT",
+              "NUM"
+            ],
+            "properties": {
+              "TEXT": {
+                "type": "string"
+              },
+              "NUM": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "M3.3": {
+            "title": "(Optional) Estimated energy use or carbon footprint",
+            "description": "Answer format: NUM (kWh or kg CO2e)",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "M4.1": {
+            "title": "Is the source code released?",
+            "description": "Answer format: VOCAB. Options: Public repository · On request · Not released",
+            "anyOf": [
+              {
+                "enum": [
+                  "Public repository",
+                  "On request",
+                  "Not released",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Public repository",
+                    "On request",
+                    "Not released"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M4.2": {
+            "title": "Are the trained weights released?",
+            "description": "Answer format: VOCAB. Options: Public · Gated/controlled · API only · Restricted (TRE/SPE) · Not released",
+            "anyOf": [
+              {
+                "enum": [
+                  "Public",
+                  "Gated/controlled",
+                  "API only",
+                  "Restricted (TRE/SPE)",
+                  "Not released",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Public",
+                    "Gated/controlled",
+                    "API only",
+                    "Restricted (TRE/SPE)",
+                    "Not released"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M4.3": {
+            "title": "In what format are the weights?",
+            "description": "Answer format: VOCAB. Options: ONNX · safetensors · PyTorch checkpoint · TF SavedModel · joblib/pickle · Other",
+            "anyOf": [
+              {
+                "enum": [
+                  "ONNX",
+                  "safetensors",
+                  "PyTorch checkpoint",
+                  "TF SavedModel",
+                  "joblib/pickle",
+                  "Other",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "ONNX",
+                    "safetensors",
+                    "PyTorch checkpoint",
+                    "TF SavedModel",
+                    "joblib/pickle",
+                    "Other"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M4.4": {
+            "title": "How can the method be run?",
+            "description": "Answer format: VOCAB. Options: Container · Web server · Package (PyPI/Bioconda) · Workflow (Galaxy/Nextflow/Snakemake) · Notebook · None",
+            "anyOf": [
+              {
+                "enum": [
+                  "Container",
+                  "Web server",
+                  "Package (PyPI/Bioconda)",
+                  "Workflow (Galaxy/Nextflow/Snakemake)",
+                  "Notebook",
+                  "None",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Container",
+                    "Web server",
+                    "Package (PyPI/Bioconda)",
+                    "Workflow (Galaxy/Nextflow/Snakemake)",
+                    "Notebook",
+                    "None"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M4.5": {
+            "title": "Is the software environment specified?",
+            "description": "Answer format: VOCAB. Options: Pinned lock file/requirements · Container · Unpinned list · None",
+            "anyOf": [
+              {
+                "enum": [
+                  "Pinned lock file/requirements",
+                  "Container",
+                  "Unpinned list",
+                  "None",
+                  ""
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "Pinned lock file/requirements",
+                    "Container",
+                    "Unpinned list",
+                    "None"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            ]
+          },
+          "M4.6": {
+            "title": "Where is it released?",
+            "description": "Answer format: URL/ID (GitHub, Zenodo DOI, Hugging Face, bio.tools ID, WorkflowHub)",
+            "type": "string"
+          },
+          "M4.7": {
+            "title": "Under what licence?",
+            "description": "Answer format: SPDX",
+            "type": "string"
+          },
+          "M4.8": {
+            "title": "Are intermediate artefacts needed for reproduction (e.g. precomputed embeddings) released, and under what licence?",
+            "description": "Answer format: BOOL + SPDX",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "BOOL",
+              "SPDX"
+            ],
+            "properties": {
+              "BOOL": {
+                "enum": [
+                  "Yes",
+                  "No",
+                  ""
+                ]
+              },
+              "SPDX": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evaluation": {
+      "description": "E – Evaluation. Guidelines for ensuring a fair and comprehensive assessment of model performance. Each answer references the dataset IDs from D1.1.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "E1.1",
+        "E1.2",
+        "E1.3",
+        "E1.4",
+        "E1.5",
+        "E1.6",
+        "E1.7",
+        "E1.8",
+        "E1.9",
+        "E1.10",
+        "E1.11",
+        "E2.1",
+        "E2.2",
+        "E2.3",
+        "E2.4",
+        "E3.1",
+        "E3.2",
+        "E4.1",
+        "E4.2",
+        "E4.3",
+        "E4.4",
+        "E4.5",
+        "E5.1",
+        "E5.2",
+        "E5.3",
+        "E5.4"
+      ],
+      "properties": {
+        "E1.1": {
+          "title": "How was the method evaluated?",
+          "description": "Answer format: VOCAB. Options: k-fold CV · Nested CV · Grouped CV · Held-out internal test · Independent external dataset/cohort · Temporal/prospective · Community blind challenge (e.g. CASP, CAID) · Simulation · Wet-lab validation · Orthogonal assay · Expert review · Known biological markers/priors · Automated / LLM-as-judge evaluation",
+          "anyOf": [
+            {
+              "enum": [
+                "k-fold CV",
+                "Nested CV",
+                "Grouped CV",
+                "Held-out internal test",
+                "Independent external dataset/cohort",
+                "Temporal/prospective",
+                "Community blind challenge (e.g. CASP, CAID)",
+                "Simulation",
+                "Wet-lab validation",
+                "Orthogonal assay",
+                "Expert review",
+                "Known biological markers/priors",
+                "Automated / LLM-as-judge evaluation",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "k-fold CV",
+                  "Nested CV",
+                  "Grouped CV",
+                  "Held-out internal test",
+                  "Independent external dataset/cohort",
+                  "Temporal/prospective",
+                  "Community blind challenge (e.g. CASP, CAID)",
+                  "Simulation",
+                  "Wet-lab validation",
+                  "Orthogonal assay",
+                  "Expert review",
+                  "Known biological markers/priors",
+                  "Automated / LLM-as-judge evaluation"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E1.2": {
+          "title": "At what level was performance measured?",
+          "description": "Answer format: VOCAB (same levels as D3.4)",
+          "anyOf": [
+            {
+              "enum": [
+                "Data point",
+                "Sample",
+                "Patient/individual",
+                "Sequence/structure cluster",
+                "Chromosome/genomic region",
+                "Site/batch",
+                "Time",
+                "Other",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Data point",
+                  "Sample",
+                  "Patient/individual",
+                  "Sequence/structure cluster",
+                  "Chromosome/genomic region",
+                  "Site/batch",
+                  "Time",
+                  "Other"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E1.3": {
+          "title": "In which setting was the pretrained model evaluated?",
+          "description": "Answer format: VOCAB. Options: Zero-shot · Few-shot · Linear probe · Fine-tuned",
+          "anyOf": [
+            {
+              "enum": [
+                "Zero-shot",
+                "Few-shot",
+                "Linear probe",
+                "Fine-tuned",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Zero-shot",
+                  "Few-shot",
+                  "Linear probe",
+                  "Fine-tuned"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E1.4": {
+          "title": "Was representation quality evaluated separately from downstream task performance?",
+          "description": "Answer format: BOOL",
+          "enum": [
+            "Yes",
+            "No",
+            ""
+          ]
+        },
+        "E1.5": {
+          "title": "Without ground-truth labels, how were the results validated against biology?",
+          "description": "Answer format: VOCAB. Options: Known labels/markers · Positive/negative controls · Orthogonal assay · Wet-lab follow-up · External cohort replication · Consistency with literature/pathways · Expert consensus · Simulation · None",
+          "anyOf": [
+            {
+              "enum": [
+                "Known labels/markers",
+                "Positive/negative controls",
+                "Orthogonal assay",
+                "Wet-lab follow-up",
+                "External cohort replication",
+                "Consistency with literature/pathways",
+                "Expert consensus",
+                "Simulation",
+                "None",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Known labels/markers",
+                  "Positive/negative controls",
+                  "Orthogonal assay",
+                  "Wet-lab follow-up",
+                  "External cohort replication",
+                  "Consistency with literature/pathways",
+                  "Expert consensus",
+                  "Simulation",
+                  "None"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E1.6": {
+          "title": "How was the stability of discovered structure (e.g. clusters) assessed?",
+          "description": "Answer format: VOCAB. Options: Resampling/bootstrap · External cohort replication · Hyperparameter sensitivity · None",
+          "anyOf": [
+            {
+              "enum": [
+                "Resampling/bootstrap",
+                "External cohort replication",
+                "Hyperparameter sensitivity",
+                "None",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Resampling/bootstrap",
+                  "External cohort replication",
+                  "Hyperparameter sensitivity",
+                  "None"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E1.7": {
+          "title": "If simulation was used, which simulator, and how was its realism assessed?",
+          "description": "Answer format: TEXT",
+          "type": "string"
+        },
+        "E1.8": {
+          "title": "Were invalid, implausible or hallucinated outputs assessed? (any model type, not only generative)",
+          "description": "Answer format: VOCAB. Options: Assessed and quantified · Assessed qualitatively · Not assessed · Not applicable",
+          "anyOf": [
+            {
+              "enum": [
+                "Assessed and quantified",
+                "Assessed qualitatively",
+                "Not assessed",
+                "Not applicable",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Assessed and quantified",
+                  "Assessed qualitatively",
+                  "Not assessed",
+                  "Not applicable"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E1.9": {
+          "title": "If assessed, how?",
+          "description": "Answer format: VOCAB. Options: Comparison to known ground truth · Validity checks · Novelty/memorisation vs training set · Blind community challenge (e.g. CASP, CAID) · Experimental testing · Expert review · Confidence calibration/thresholds · Other",
+          "anyOf": [
+            {
+              "enum": [
+                "Comparison to known ground truth",
+                "Validity checks",
+                "Novelty/memorisation vs training set",
+                "Blind community challenge (e.g. CASP, CAID)",
+                "Experimental testing",
+                "Expert review",
+                "Confidence calibration/thresholds",
+                "Other",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Comparison to known ground truth",
+                  "Validity checks",
+                  "Novelty/memorisation vs training set",
+                  "Blind community challenge (e.g. CASP, CAID)",
+                  "Experimental testing",
+                  "Expert review",
+                  "Confidence calibration/thresholds",
+                  "Other"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E1.10": {
+          "title": "How often did they occur, and in which scenarios?",
+          "description": "Answer format: NUM (%) + TEXT",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "NUM (%)",
+            "TEXT"
+          ],
+          "properties": {
+            "NUM (%)": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "TEXT": {
+              "type": "string"
+            }
+          }
+        },
+        "E1.11": {
+          "title": "Are safeguards in place to prevent or flag them (e.g. confidence thresholds, abstaining / \"unknown\" outputs)?",
+          "description": "Answer format: BOOL + TEXT",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "BOOL",
+            "TEXT"
+          ],
+          "properties": {
+            "BOOL": {
+              "enum": [
+                "Yes",
+                "No",
+                ""
+              ]
+            },
+            "TEXT": {
+              "type": "string"
+            }
+          }
+        },
+        "E2.1": {
+          "title": "Which metrics are reported?",
+          "description": "Answer format: VOCAB, grouped by task: Classification (AUROC, AUPRC, MCC, F1, balanced accuracy, sensitivity/specificity) · Regression (Pearson, Spearman, RMSE, MAE, R²) · Clustering against labels (ARI, NMI) · Clustering, internal (silhouette, Calinski-Harabasz, Davies-Bouldin) · Reconstruction error · Imaging (Dice, IoU – per Metrics Reloaded) · Structure (TM-score, lDDT, RMSD) · Generative (validity, novelty, diversity, perplexity) · RL (episodic/cumulative reward) · Calibration (ECE, Brier)",
+          "anyOf": [
+            {
+              "enum": [
+                "AUROC",
+                "AUPRC",
+                "MCC",
+                "F1",
+                "balanced accuracy",
+                "sensitivity/specificity",
+                "Pearson",
+                "Spearman",
+                "RMSE",
+                "MAE",
+                "R²",
+                "ARI",
+                "NMI",
+                "silhouette",
+                "Calinski-Harabasz",
+                "Davies-Bouldin",
+                "Reconstruction error",
+                "Dice",
+                "IoU – per Metrics Reloaded",
+                "TM-score",
+                "lDDT",
+                "RMSD",
+                "validity",
+                "novelty",
+                "diversity",
+                "perplexity",
+                "episodic/cumulative reward",
+                "ECE",
+                "Brier",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "AUROC",
+                  "AUPRC",
+                  "MCC",
+                  "F1",
+                  "balanced accuracy",
+                  "sensitivity/specificity",
+                  "Pearson",
+                  "Spearman",
+                  "RMSE",
+                  "MAE",
+                  "R²",
+                  "ARI",
+                  "NMI",
+                  "silhouette",
+                  "Calinski-Harabasz",
+                  "Davies-Bouldin",
+                  "Reconstruction error",
+                  "Dice",
+                  "IoU – per Metrics Reloaded",
+                  "TM-score",
+                  "lDDT",
+                  "RMSD",
+                  "validity",
+                  "novelty",
+                  "diversity",
+                  "perplexity",
+                  "episodic/cumulative reward",
+                  "ECE",
+                  "Brier"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E2.2": {
+          "title": "Is the set of metrics representative of the field?",
+          "description": "Answer format: VOCAB. Options: Standard community set · Partial · No · Not assessable",
+          "anyOf": [
+            {
+              "enum": [
+                "Standard community set",
+                "Partial",
+                "No",
+                "Not assessable",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Standard community set",
+                  "Partial",
+                  "No",
+                  "Not assessable"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E2.3": {
+          "title": "Is performance reported per subgroup (e.g. species, element type, site)?",
+          "description": "Answer format: BOOL",
+          "enum": [
+            "Yes",
+            "No",
+            ""
+          ]
+        },
+        "E2.4": {
+          "title": "Is performance reported by difficulty or distance from the training data?",
+          "description": "Answer format: VOCAB. Options: Stratified by similarity to training data · Difficulty tiers (e.g. CASP-style easy/medium/hard) · Out-of-distribution test set · Not reported",
+          "anyOf": [
+            {
+              "enum": [
+                "Stratified by similarity to training data",
+                "Difficulty tiers (e.g. CASP-style easy/medium/hard)",
+                "Out-of-distribution test set",
+                "Not reported",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Stratified by similarity to training data",
+                  "Difficulty tiers (e.g. CASP-style easy/medium/hard)",
+                  "Out-of-distribution test set",
+                  "Not reported"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E3.1": {
+          "title": "Was the method compared with published methods on a public benchmark?",
+          "description": "Answer format: BOOL + benchmark name/PID",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "BOOL",
+            "benchmark name/PID"
+          ],
+          "properties": {
+            "BOOL": {
+              "enum": [
+                "Yes",
+                "No",
+                ""
+              ]
+            },
+            "benchmark name/PID": {
+              "type": "string"
+            }
+          }
+        },
+        "E3.2": {
+          "title": "Was it compared with simpler baselines, and which ones?",
+          "description": "Answer format: BOOL + VOCAB. Options: Random/majority · Linear/logistic · One-hot vs learned embedding · Template/homology-based · Trained from scratch (vs transfer/FM) · Default parameters",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "BOOL",
+            "VOCAB"
+          ],
+          "properties": {
+            "BOOL": {
+              "enum": [
+                "Yes",
+                "No",
+                ""
+              ]
+            },
+            "VOCAB": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Random/majority",
+                    "Linear/logistic",
+                    "One-hot vs learned embedding",
+                    "Template/homology-based",
+                    "Trained from scratch (vs transfer/FM)",
+                    "Default parameters",
+                    ""
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Random/majority",
+                      "Linear/logistic",
+                      "One-hot vs learned embedding",
+                      "Template/homology-based",
+                      "Trained from scratch (vs transfer/FM)",
+                      "Default parameters"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              ]
+            }
+          }
+        },
+        "E4.1": {
+          "title": "How is the uncertainty of the metrics reported?",
+          "description": "Answer format: VOCAB. Uncertainty: Confidence intervals · SD across folds/runs · None. Method: Bootstrap · Across seeds · Across folds · Analytical",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Uncertainty",
+            "Method"
+          ],
+          "properties": {
+            "Uncertainty": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Confidence intervals",
+                    "SD across folds/runs",
+                    "None",
+                    ""
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Confidence intervals",
+                      "SD across folds/runs",
+                      "None"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              ]
+            },
+            "Method": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Bootstrap",
+                    "Across seeds",
+                    "Across folds",
+                    "Analytical",
+                    ""
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Bootstrap",
+                      "Across seeds",
+                      "Across folds",
+                      "Analytical"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              ]
+            }
+          }
+        },
+        "E4.2": {
+          "title": "Are superiority claims statistically supported?",
+          "description": "Answer format: VOCAB + TEXT (test name). Options: Tested, significant · Tested, not significant · Claim made without a test · No superiority claim",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "VOCAB",
+            "TEXT (test name)"
+          ],
+          "properties": {
+            "VOCAB": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "Tested, significant",
+                    "Tested, not significant",
+                    "Claim made without a test",
+                    "No superiority claim",
+                    ""
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Tested, significant",
+                      "Tested, not significant",
+                      "Claim made without a test",
+                      "No superiority claim"
+                    ]
+                  },
+                  "uniqueItems": true
+                }
+              ]
+            },
+            "TEXT (test name)": {
+              "type": "string"
+            }
+          }
+        },
+        "E4.3": {
+          "title": "How many independent training runs or seeds underlie the reported results?",
+          "description": "Answer format: NUM",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "E4.4": {
+          "title": "How reliable is the ground truth / reference used for evaluation?",
+          "description": "Answer format: VOCAB. Options: Inter-annotator agreement quantified (e.g. Cohen's kappa) · Label noise/variability described · Not reported · Not applicable (no ground truth)",
+          "anyOf": [
+            {
+              "enum": [
+                "Inter-annotator agreement quantified (e.g. Cohen's kappa)",
+                "Label noise/variability described",
+                "Not reported",
+                "Not applicable (no ground truth)",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Inter-annotator agreement quantified (e.g. Cohen's kappa)",
+                  "Label noise/variability described",
+                  "Not reported",
+                  "Not applicable (no ground truth)"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E4.5": {
+          "title": "Are the limitations of the evaluation stated (e.g. ground-truth quality, label definitions changing over time, benchmark coverage)?",
+          "description": "Answer format: BOOL + TEXT",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "BOOL",
+            "TEXT"
+          ],
+          "properties": {
+            "BOOL": {
+              "enum": [
+                "Yes",
+                "No",
+                ""
+              ]
+            },
+            "TEXT": {
+              "type": "string"
+            }
+          }
+        },
+        "E5.1": {
+          "title": "Are the raw predictions and evaluation files released?",
+          "description": "Answer format: VOCAB. Options: Public · On request · Not released",
+          "anyOf": [
+            {
+              "enum": [
+                "Public",
+                "On request",
+                "Not released",
+                ""
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "Public",
+                  "On request",
+                  "Not released"
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "E5.2": {
+          "title": "Are per-item predictions mapped to dataset IDs?",
+          "description": "Answer format: BOOL",
+          "enum": [
+            "Yes",
+            "No",
+            ""
+          ]
+        },
+        "E5.3": {
+          "title": "Is the evaluation and statistics code released?",
+          "description": "Answer format: BOOL",
+          "enum": [
+            "Yes",
+            "No",
+            ""
+          ]
+        },
+        "E5.4": {
+          "title": "Where, and under what licence?",
+          "description": "Answer format: URL/ID + SPDX",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "URL/ID",
+            "SPDX"
+          ],
+          "properties": {
+            "URL/ID": {
+              "type": "string"
+            },
+            "SPDX": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "E1.1": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Simulation"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "contains": {
+                      "enum": [
+                        "Simulation"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "E1.7": {
+                "const": ""
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "E1.8": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "Assessed and quantified",
+                      "Assessed qualitatively"
+                    ]
+                  },
+                  {
+                    "type": "array",
+                    "contains": {
+                      "enum": [
+                        "Assessed and quantified",
+                        "Assessed qualitatively"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "E1.9": {
+                "anyOf": [
+                  {
+                    "const": ""
+                  },
+                  {
+                    "type": "array",
+                    "maxItems": 0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

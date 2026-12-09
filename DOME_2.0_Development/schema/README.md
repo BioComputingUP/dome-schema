@@ -1,121 +1,87 @@
-# DOME 2.0 schema (draft `2.0.0-draft.1`)
+# DOME 2.0 schema — the 108 review-form questions
 
-The DOME 2.0 question set and the JSON Schemas generated from it. This is a draft for the working group, not a release.
+Everything here uses the 108 questions **exactly as sent in the four DOME 2.0 review Google Forms**. The question text, answer format, options and purpose are all word for word. Nothing is reworded, added or removed.
 
-## What is here
-
-| File | Purpose |
+| File | What it is |
 |---|---|
-| `dome2-questions.json` | **Start here: the questions, easy to read.** Data → Optimisation → Model → Evaluation, then the publication profile. Each question gives only the question, the answer type, its fixed options, when it is shown, and its tier. |
-| `dome2-question-set.json` | **The full question set.** Every question has its text, help, answer type, allowed values, tier, gate (when it is shown), repeat level, the review question(s) it came from, aggregate rating, and the reason for any change. No numbering: questions are identified by semantic paths such as `datasets[].labels.label_status`. |
-| `CHANGELOG_from_review_set.md` | Each of the 108 review questions mapped to its new field(s), with action (kept, reworded, split, merged, gated, replaced, folded…), tier and reason. Also lists the questions that are new. |
-| `review_ratings_aggregate.json` | Aggregate importance ratings per review question (n, mean, median, SD, % rated 4–5 and 1–2). There is no response-level data. |
-| `consolidated-artefacts/` | **Variant A.** Release locations, versions, access levels and licences are recorded once, in a top-level `artefacts[]` list linked to datasets, splits, components and evaluations. |
-| `per-section-availability/` | **Variant B.** Each section's availability block holds its own `*_locations` table and `*_licences` list. There is no `artefacts[]`. |
-| `registry-record/` | **Separate practical layer** taken from the DOME Registry v3 data model: identifiers, publication, submission, curation workflow, versioning, answer provenance, score and legacy import. It is deliberately not merged with the DOME questions. It points to an entry through `identifiers.dome_entry_ref`. |
+| [`dome2-questions.json`](dome2-questions.json) | **The questions.** D → O → M → E, by subsection. Each question has its form ID, question, answer format, options (where the form lists them) and purpose. |
+| [`dome2-entry-schema.json`](dome2-entry-schema.json) | JSON Schema (Draft-07) for an entry answering the 108 questions. |
+| [`dome2-entry-template.json`](dome2-entry-template.json) | **Empty ("pure") entry.** Every question is present with an empty value. |
+| [`dome2-entry-annotated.json`](dome2-entry-annotated.json) | **Possible values.** It has the same shape as the template, but every value states the question, its answer format and what may be filled in. |
+| [`review_ratings_aggregate.json`](review_ratings_aggregate.json) | Aggregate importance ratings per question (n, mean, median, SD, % rated 4–5 and 1–2). |
+| [`build_from_form.py`](build_from_form.py) | Builds the files above and runs the tests. |
+| [`registry-record/`](registry-record/) + `build_registry_record.py` | Separate practical layer taken from the DOME Registry v3 data model: publication, submission, curation and versioning fields. It is not merged with the questions. |
 
-Each variant folder contains:
+## How the answer formats become JSON
 
-| File | Purpose |
+| Form code | JSON value |
 |---|---|
-| `dome2-entry-schema.json` | **Complete** schema. Core questions must be answered when shown. Questions whose gate is false must be empty or `not_applicable`. |
-| `dome2-entry-schema.draft.json` | **Draft** schema. It checks structure, types and allowed values only, for partial entries and machine-drafted (Copilot) output. |
-| `dome2-entry-template.json` | **Empty "pure" entry.** Every key is present with an empty value, and each repeatable list has one empty item. Copy it to start an entry. |
-| `dome2-entry-annotated.json` | **Possible values.** It has the same shape as the template, but every value states the answer type, tier, question, allowed values and when the question is shown. |
-| `dome2-entry-example.json` | A **fictional** worked example: a two-component pipeline (frozen protein language model → MLP classifier) with two datasets, one split scheme and two evaluations. |
+| `BOOL` | `"Yes"` or `"No"` |
+| `VOCAB` with options | one option, or a list of options. The form did not say single or multiple, so both are accepted. |
+| `VOCAB` without options (D1.6, O4.4, O8.2) | text |
+| `NUM` | number |
+| `TEXT`, `TEXT-L`, `URL/ID`, `SPDX` | text |
+| `TABLE` | list of rows. The columns come from the form: D2.5 *class → N*, D3.2 *partition → N*, O2.2 the items its question lists. |
+| `DERIVED` (O6.1) | not asked; left `null` |
 
-## Structure of an entry
+- **Combined formats** (e.g. `TEXT + URL/ID`) become an object with one key per part, named as in the form: `{"TEXT": "", "URL/ID": ""}`.
+- **Named option lists** (Units, Type, Methods, Hardware, Uncertainty / Method) become keys with those names.
+- **The two `NUM, NUM` answers** take their names from the question's own words: D2.3 *labelled / unlabelled* and O4.1 *total / trainable*.
+- **E1.2** uses the D3.4 levels, as the form says.
 
-```
-profile          once per publication — routes the questionnaire (paradigms, tasks, modalities, foundation-model use, multi-component?)
-datasets[]       one per dataset           (D1, D2, …)  identity, provenance, content, labels, human data, availability
-splits[]         one per split scheme      (S1, …)      design, partition sizes, split level, leakage checks, split availability
-components[]     one per model component   (C1, C2, …)  inputs_from links components into a pipeline; optimisation + model
-evaluations[]    one per evaluation        (EV1, …)     refers to components, split and datasets; method, metrics, comparison, confidence
-artefacts[]      variant A only            (A1, …)      every released item: type, refers_to, access, locations, version, licences
-derived          computed by the Registry  (fit-risk and leakage flags, reproducibility tier, completeness) — never asked
-```
+## Structure
 
-Items refer to each other by ID. For example, `components[1].inputs_from = ["C1", "D1"]`, and `evaluations[0].datasets = ["D2"]`.
+The structure follows what the form states for each pillar:
+- `data`: a list, one item **per dataset**.
+- `optimisation` and `model`: lists, one item **per model component**.
+- `evaluation`: answered once.
 
-## Conventions
+Keys inside each item are the form's question IDs (`D1.1` …).
 
-- **Answer types:**
+## Conditional questions
 
-  | Type | Meaning |
-  |---|---|
-  | `VOCAB-1` / `VOCAB-N` | One value / several values from a fixed list |
-  | `BOOL4` | yes / no / not_reported / not_applicable |
-  | `INT`, `NUM` | Numbers |
-  | `TEXT-S` / `TEXT-L` | Short / long text |
-  | `URL-PID` | Persistent ID or URL |
-  | `SPDX-N` | SPDX licence IDs, plus `inherited_from_source`, `not_stated`, `proprietary`, `other` |
-  | `DATE` | Date |
-  | `TABLE` | List of rows |
-  | `ID` / `REF` / `REF-N` | An item's own ID / references to other items |
-  | `DERIVED` | Computed by the Registry |
+A conditional question must be left empty unless the earlier answer it depends on applies. This is enforced only where the question's own wording says so and points at an option of an earlier form question:
 
-- **No / Not reported / Not applicable are different answers.** Fixed lists include `not_reported`, and `not_applicable` is offered where a question can legitimately not apply.
-- **"Other"** adds a `<field>_other` text field. It is required when "other" is chosen.
-- **Tiers** come from the review's mean rating:
+| Question | Form wording | Answer only if |
+|---|---|---|
+| D1.4 | "If the data comes from a database" | D1.3 includes *Public database* |
+| D1.8 levels | "If yes: ordered list of levels" | D1.8 is *Yes* |
+| D1.11 | "For pretraining data" | D1.2 includes *Pretraining* |
+| D2.5 | "If the target is categorical" | D2.4 includes *Categorical* |
+| D2.6 | "If the target is continuous" | D2.4 includes *Continuous* |
+| O1.4 | "If new or modified" | O1.3 is *Modified existing* or *New* |
+| O5.3 | "If yes" | O5.2 is *Yes* |
+| E1.7 | "If simulation was used" | E1.1 includes *Simulation* |
+| E1.9 | "If assessed" | E1.8 is *Assessed and quantified* or *Assessed qualitatively* |
 
-  | Tier | Rule |
-  |---|---|
-  | core | ≥ 4.25, or needed for routing |
-  | recommended | 3.75–4.24 |
-  | optional | 3.00–3.74 |
-  | dropped / folded | < 3.00 |
+Some questions are conditional in wording but have no earlier form question to depend on, so they are not enforced:
+- D1.9 (multi-site / multimodal)
+- D1.10 (RL)
+- O2.3 (closed API)
+- O3.4 (multimodal)
+- O8.2 (federated)
+- E1.5 (no ground truth)
 
-  Comments could override the rule; each exception is explained in the CHANGELOG.
-- **Gates.** A gated question is shown only when its condition is true. Conditions use paths that start from:
-
-  | Prefix | Starts from |
-  |---|---|
-  | `$.` | The entry root, e.g. a Profile answer |
-  | `@.` | The current dataset, split, component or evaluation |
-  | `^.` | The current table row |
-
-  The operators are `eq`, `in`, `contains_any`, `not_contains_any` and `min_items`, combined with `all` / `any`. The schemas compile gates into Draft-07 `if/then/else`. Profile conditions are expanded at the root and pushed into every repeated item.
-- **Placeholder rows.** Empty placeholder rows from the template are accepted, but a core table needs at least one filled row.
+No question is marked required, because the form did not mark any as required. Empty values (`""`, `null`, `[]`) mean "not answered".
 
 ## Rebuild and test
 
-The JSON files are generated; do not edit them by hand. Edit `author_question_set.py` (or `build_registry_record.py`) and rebuild:
-
 ```bash
-cd DOME_2.0_Development/schema
-python3 author_question_set.py      # -> dome2-question-set.json, CHANGELOG_from_review_set.md
-python3 make_readable.py            # -> dome2-questions.json (readable version)
-python3 build_schema.py             # -> both variants: schema, draft schema, template, annotated
-python3 make_examples.py            # -> worked example per variant
-python3 build_registry_record.py    # -> registry-record/*
-python3 validate_examples.py        # test suite (both variants)
-python3 validate_examples.py my-entry.json --variant A           # validate your own entry (complete mode)
-python3 validate_examples.py my-entry.json --variant A --draft   # … or only its structure
+python3 build_from_form.py                     # rebuild schema, template, annotated; run tests
+python3 build_from_form.py --from-md PATH/DOME2_question_set_review_version.md   # re-extract dome2-questions.json from the form text
+python3 build_registry_record.py
 ```
 
-The test suite runs these checks:
-- All schemas are valid Draft-07.
-- The empty template passes the draft schema and fails the complete schema.
-- The worked example passes the complete schema and the cross-reference check.
-- Each of the following is rejected:
-  - a gate switched on with a core sub-answer missing (both item-level and Profile-driven gates)
-  - a gated answer given while its gate is off
-  - a row-level gate violation
-  - "Other" chosen without specifying it
-  - a value outside the allowed list
-  - a malformed ID
-  - a dangling reference
-  - a duplicate ID
-  - an unknown field
-  - an entry with no evaluations
+The tests check that:
+- the schema is valid and the empty template passes;
+- a fully answered entry passes, and so does one with several datasets and components;
+- an entry is rejected for:
+  - each conditional answer given when its condition is not met
+  - an option not in the form
+  - a BOOL other than Yes/No
+  - a missing question
+  - a question not in the form
+  - text in a number
+  - no datasets
 
-The tools need Python 3.10+ and `jsonschema`.
-
-## Open decisions for the working group
-
-1. **Release layout:** choose variant A (consolidated `artefacts[]`) or variant B (per section).
-2. **Ontology binding** for the fixed lists: EDAM (topic, data, format), STATO (tests), SPDX, and FAIR4ML / ML Schema or the DOME Observatory vocabulary (algorithm classes).
-3. **Scoring:** the DOME 2.0 completeness score and reproducibility tier (`derived`) are named but not yet defined.
-4. **Merging the registry-record layer with the entry**, and migrating DOME Registry v3 / schema v2.0.0 entries.
-5. **A second review round** on the gated, paradigm-specific questions (reinforcement, federated, foundation models), with reviewers from more ELIXIR Nodes.
+The tools need Python 3 and `jsonschema`.

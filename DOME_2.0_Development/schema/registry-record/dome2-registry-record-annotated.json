@@ -4,7 +4,7 @@
   "_about": "Stable identifiers of the registry record [v3: Entry]",
   "shortid": "[required] Public ID used in URLs and citations; never changes — Text [v3: Entry.shortid]",
   "uuid": "[required] UUID; never changes — UUID [v3: Entry.uuid]",
-  "schema_version": "[required] DOME question-set version the linked entry follows (e.g. 2.0.0-draft.1) — Text [v3: Revision.schemaVersion]",
+  "schema_version": "[required] DOME question-set version the linked entry follows — Text [v3: Revision.schemaVersion]",
   "dome_entry_ref": "[required] PLACEHOLDER pointer to the DOME 2.0 entry (question answers) this record describes. Not yet merged: the entry is a separate document. — Text [v3: Revision.content (replaced)]"
  },
  "publication": {
@@ -118,7 +118,7 @@
     "quote_verified": "Quote found in the document — true | false [v3: AnswerProvenance.quoteVerified]",
     "edited": "Edited by a person after drafting — true | false [v3: AnswerProvenance.edited]"
    },
-   "_about": "Per-answer provenance, keyed by DOME 2.0 field path (e.g. 'datasets[D1].identity.name') [v3: Revision.provenance]"
+   "_about": "Per-answer provenance, keyed by DOME 2.0 answer path (e.g. 'data[0].D1.1') [v3: Revision.provenance]"
   },
   "copilot_run": {
    "_about": "Summary of the Copilot run that drafted the entry, if any [v3: CopilotRun]",

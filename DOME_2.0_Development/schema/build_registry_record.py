@@ -8,7 +8,7 @@ deliberately SEPARATE from the DOME 2.0 questions: it links to an entry only thr
 Left out on purpose (system internals or personal data, not part of a record): sessions, API tokens, mail jobs,
 spend, account authentication / e-mail, the audit hash chain, reviewer notes and claim requests.
 
-Writes registry-record/dome2-registry-record-{schema,template,annotated,example}.json
+Writes registry-record/dome2-registry-record-{schema,template,annotated}.json
 Usage: python3 build_registry_record.py
 """
 import json
@@ -42,7 +42,7 @@ SPEC = {
     "identifiers": F("object", "Stable identifiers of the registry record", "Entry", req=True, props={
         "shortid": F("string", "Public ID used in URLs and citations; never changes", "Entry.shortid", req=True),
         "uuid": F("uuid", "UUID; never changes", "Entry.uuid", req=True),
-        "schema_version": F("string", "DOME question-set version the linked entry follows (e.g. 2.0.0-draft.1)",
+        "schema_version": F("string", "DOME question-set version the linked entry follows",
                             "Revision.schemaVersion", req=True),
         "dome_entry_ref": F("string", "PLACEHOLDER pointer to the DOME 2.0 entry (question answers) this record describes. "
                                       "Not yet merged: the entry is a separate document.", "Revision.content (replaced)", req=True),
@@ -105,7 +105,7 @@ SPEC = {
     "provenance": F("object", "Where the answers came from", "Revision.provenance / Entry.isAiGenerated", props={
         "is_ai_generated": F("nullable_boolean", "Entry was made by AI", "Entry.isAiGenerated"),
         "authorship": F("enum", "Derived from per-answer provenance", "API authorship (derived)", enum=["ai", "human"]),
-        "answers": F("map", "Per-answer provenance, keyed by DOME 2.0 field path (e.g. 'datasets[D1].identity.name')",
+        "answers": F("map", "Per-answer provenance, keyed by DOME 2.0 answer path (e.g. 'data[0].D1.1')",
                      "Revision.provenance", props={
             "source": F("enum", "Where the answer came from", "AnswerProvenance.source", req=True,
                         enum=["manual", "copilot", "agent_skill", "curator", "v1_import", "wizard"]),
@@ -241,39 +241,11 @@ def main():
     tmpl = template(root)
     ann = {"_comment": "DOME 2.0 registry record — POSSIBLE VALUES. Each value: description — allowed values [v3 source field].",
            **{k: annotate(v) for k, v in SPEC.items()}}
-    example = {
-        "_comment": "FICTIONAL example (placeholder identifiers).",
-        "identifiers": {"shortid": "abc123xyz0", "uuid": "3f2b8c1e-5a7d-4e8f-9b0c-1d2e3f4a5b6c", "schema_version": "2.0.0-draft.1",
-                        "dome_entry_ref": "consolidated-artefacts/dome2-entry-example.json"},
-        "publication": {"title": "Predicting enzyme thermostability from protein language model embeddings (fictional)",
-                        "authors": "Example A, Example B", "author_orcids": ["0000-0002-1825-0097"], "journal": "Example Journal",
-                        "year": "2026", "doi": "10.0000/example.2026.001", "pmid": "", "pmcid": "", "tags": ["protein", "enzyme"],
-                        "journal_link": {"journal_id": "local:example-journal", "kind": "journal", "source": "identifier"},
-                        "normalised_ids": {"doi": "10.0000/example.2026.001", "pmid": "", "pmcid": ""}},
-        "submission": {"owner": {"id": "65a1b2c3d4e5f60718293a4b", "name": "", "orcid": "0000-0002-1825-0097"},
-                       "created_by": {"id": "65a1b2c3d4e5f60718293a4b", "name": "", "orcid": None}, "submitter_is_author": True},
-        "curation": {"state": "published", "public_status": "published", "submitted_at": "2026-11-02T10:00:00Z",
-                     "decided_by": "65a1b2c3d4e5f60718293a4c", "decided_at": "2026-11-05T09:30:00Z",
-                     "published_at": "2026-11-05T09:30:00Z", "first_sent_at": "2026-11-02T10:00:00Z", "assigned_to": None,
-                     "locked": False, "hidden": None, "withdrawn": None, "withdrawal_requested": None, "flag": None,
-                     "possible_duplicate_of": [], "purged_at": None},
-        "versioning": {"version_number": 1, "published_versions": 1, "change_note": "First release", "based_on": None, "rev": 3,
-                       "created_at": "2026-11-01T08:00:00Z", "updated_at": "2026-11-05T09:30:00Z"},
-        "provenance": {"is_ai_generated": False, "authorship": "human",
-                       "answers": {"datasets[D1].identity.name": {"source": "copilot", "accepted_by": "65a1b2c3d4e5f60718293a4b",
-                                                                  "accepted_at": "2026-11-01T09:00:00Z", "run_id": None,
-                                                                  "model": "example-model", "host": None, "prompt_version": "p1",
-                                                                  "quote": "We used the ExampleThermo dataset", "page": 3,
-                                                                  "quote_verified": True, "edited": False}},
-                       "copilot_run": None},
-        "score": {"version": None, "total": None, "max": None, "sections": {}, "unreported": []},
-        "legacy": None,
-    }
-    errs = list(Draft7Validator(schema).iter_errors(example)) + list(Draft7Validator(schema).iter_errors(tmpl))
+    errs = list(Draft7Validator(schema).iter_errors(tmpl))
     assert not errs, [e.message for e in errs]
-    for name, obj in [("schema", schema), ("template", tmpl), ("annotated", ann), ("example", example)]:
+    for name, obj in [("schema", schema), ("template", tmpl), ("annotated", ann)]:
         json.dump(obj, open(OUT / f"dome2-registry-record-{name}.json", "w"), indent=1, ensure_ascii=False)
-    print("registry-record: schema valid; template and example validate; files written")
+    print("registry-record: schema valid; template validates; files written")
 
 
 if __name__ == "__main__":

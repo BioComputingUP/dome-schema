@@ -40,7 +40,7 @@
       "string",
       "null"
      ],
-     "description": "DOME question-set version the linked entry follows (e.g. 2.0.0-draft.1)",
+     "description": "DOME question-set version the linked entry follows",
      "x-registry-v3-source": "Revision.schemaVersion",
      "x-required-non-empty": true
     },
@@ -898,10 +898,10 @@
       "required": [
        "source"
       ],
-      "description": "Per-answer provenance, keyed by DOME 2.0 field path (e.g. 'datasets[D1].identity.name')",
+      "description": "Per-answer provenance, keyed by DOME 2.0 answer path (e.g. 'data[0].D1.1')",
       "x-registry-v3-source": "Revision.provenance"
      },
-     "description": "Per-answer provenance, keyed by DOME 2.0 field path (e.g. 'datasets[D1].identity.name')",
+     "description": "Per-answer provenance, keyed by DOME 2.0 answer path (e.g. 'data[0].D1.1')",
      "x-registry-v3-source": "Revision.provenance"
     },
     "copilot_run": {
