@@ -1,8 +1,8 @@
 # DOME 2.0 development
 
-The 108 DOME 2.0 questions, exactly as in the review Google Forms.
+This folder has the DOME 2.0 questions that went out for review in the Google Forms, along with a JSON schema for them.
 
-- [`schema/dome2-questions.json`](schema/dome2-questions.json): the questions, with answer formats and options
-- [`schema/dome2-entry-schema.json`](schema/dome2-entry-schema.json): the schema
-- [`schema/dome2-entry-template.json`](schema/dome2-entry-template.json): empty template
-- [`schema/dome2-entry-annotated.json`](schema/dome2-entry-annotated.json): template with the possible values
+- [dome2-questions.json](schema/dome2-questions.json) lists all 108 questions with their answer formats and options.
+- [dome2-entry-schema.json](schema/dome2-entry-schema.json) is the schema.
+- [dome2-entry-template.json](schema/dome2-entry-template.json) is a blank entry to fill in.
+- [dome2-entry-annotated.json](schema/dome2-entry-annotated.json) is the same blank entry with the possible answers written in for each question.
