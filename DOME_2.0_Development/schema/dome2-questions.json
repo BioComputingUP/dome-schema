@@ -2,7 +2,7 @@
   "title": "DOME 2.0 – Question set (review version)",
   "about": "The 108 questions sent to reviewers in the four DOME 2.0 Google Forms, November 2026. The Evaluation questions are the version revised after the 6 November call. For each question the proposed answer format and its purpose are given.",
   "answer_format_codes": {},
-  "pillars": [
+  "sections": [
     {
       "title": "D – Data",
       "description": "Guidelines for ensuring the integrity, provenance and reusability of the data used for pretraining, training and evaluation. [per dataset consideration]",
