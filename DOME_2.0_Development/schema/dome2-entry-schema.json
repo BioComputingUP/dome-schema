@@ -63,18 +63,22 @@
         "properties": {
           "D1.1": {
             "title": "Dataset name and persistent identifier",
-            "description": "Answer format: TEXT + URL/ID",
+            "description": "Answer format: TEXT + URL + PID",
             "type": "object",
             "additionalProperties": false,
             "required": [
               "TEXT",
-              "URL/ID"
+              "URL",
+              "PID"
             ],
             "properties": {
               "TEXT": {
                 "type": "string"
               },
-              "URL/ID": {
+              "URL": {
+                "type": "string"
+              },
+              "PID": {
                 "type": "string"
               }
             }
@@ -169,12 +173,13 @@
           },
           "D1.5": {
             "title": "Are the assay/measurement technique and protocol described?",
-            "description": "Answer format: BOOL + URL/ID to the protocol",
+            "description": "Answer format: BOOL + URL + PID to the protocol",
             "type": "object",
             "additionalProperties": false,
             "required": [
               "BOOL",
-              "URL/ID to the protocol"
+              "URL",
+              "PID"
             ],
             "properties": {
               "BOOL": {
@@ -184,7 +189,10 @@
                   ""
                 ]
               },
-              "URL/ID to the protocol": {
+              "URL": {
+                "type": "string"
+              },
+              "PID": {
                 "type": "string"
               }
             }
@@ -275,18 +283,22 @@
           },
           "D1.10": {
             "title": "For RL, what is the source and version of the environment or simulator?",
-            "description": "Answer format: TEXT + URL/ID",
+            "description": "Answer format: TEXT + URL + PID",
             "type": "object",
             "additionalProperties": false,
             "required": [
               "TEXT",
-              "URL/ID"
+              "URL",
+              "PID"
             ],
             "properties": {
               "TEXT": {
                 "type": "string"
               },
-              "URL/ID": {
+              "URL": {
+                "type": "string"
+              },
+              "PID": {
                 "type": "string"
               }
             }
@@ -315,15 +327,19 @@
           },
           "D1.12": {
             "title": "Is there a link to machine-readable dataset metadata?",
-            "description": "Answer format: URL/ID. Type: Croissant · RO-Crate · Other",
+            "description": "Answer format: URL + PID. Type: Croissant · RO-Crate · Other",
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "URL/ID",
+              "URL",
+              "PID",
               "Type"
             ],
             "properties": {
-              "URL/ID": {
+              "URL": {
+                "type": "string"
+              },
+              "PID": {
                 "type": "string"
               },
               "Type": {
@@ -872,8 +888,21 @@
           },
           "D5.3": {
             "title": "Where is it released?",
-            "description": "Answer format: URL/ID",
-            "type": "string"
+            "description": "Answer format: URL + PID",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "URL",
+              "PID"
+            ],
+            "properties": {
+              "URL": {
+                "type": "string"
+              },
+              "PID": {
+                "type": "string"
+              }
+            }
           },
           "D5.4": {
             "title": "Under what licence?",
@@ -1770,15 +1799,19 @@
           },
           "O9.2": {
             "title": "Where, and under what licence?",
-            "description": "Answer format: URL/ID + SPDX",
+            "description": "Answer format: URL + PID + SPDX",
             "type": "object",
             "additionalProperties": false,
             "required": [
-              "URL/ID",
+              "URL",
+              "PID",
               "SPDX"
             ],
             "properties": {
-              "URL/ID": {
+              "URL": {
+                "type": "string"
+              },
+              "PID": {
                 "type": "string"
               },
               "SPDX": {
@@ -2235,8 +2268,21 @@
           },
           "M4.6": {
             "title": "Where is it released?",
-            "description": "Answer format: URL/ID (GitHub, Zenodo DOI, Hugging Face, bio.tools ID, WorkflowHub)",
-            "type": "string"
+            "description": "Answer format: URL + PID (GitHub, Zenodo DOI, Hugging Face, bio.tools ID, WorkflowHub)",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "URL",
+              "PID"
+            ],
+            "properties": {
+              "URL": {
+                "type": "string"
+              },
+              "PID": {
+                "type": "string"
+              }
+            }
           },
           "M4.7": {
             "title": "Under what licence?",
@@ -3003,15 +3049,19 @@
         },
         "E5.4": {
           "title": "Where, and under what licence?",
-          "description": "Answer format: URL/ID + SPDX",
+          "description": "Answer format: URL + PID + SPDX",
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "URL/ID",
+            "URL",
+            "PID",
             "SPDX"
           ],
           "properties": {
-            "URL/ID": {
+            "URL": {
+              "type": "string"
+            },
+            "PID": {
               "type": "string"
             },
             "SPDX": {

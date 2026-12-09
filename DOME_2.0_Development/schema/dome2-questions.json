@@ -5,7 +5,7 @@
     "VOCAB": "Fixed list: pick from set options (ontology-backed where possible)",
     "BOOL": "Yes / No",
     "NUM": "Number",
-    "URL/ID": "Link or persistent identifier (DOI, accession, bio.tools ID…)",
+    "URL": "Link (web address)",
     "PID": "Persistent identifier (DOI, accession…)",
     "SPDX": "Licence chosen from the standard SPDX licence list",
     "TABLE": "Small structured table (e.g. class → count)",
@@ -24,7 +24,7 @@
             {
               "id": "D1.1",
               "question": "Dataset name and persistent identifier",
-              "answer_format": "TEXT + URL/ID",
+              "answer_format": "TEXT + URL + PID",
               "purpose": "Uniquely identifies the dataset so the record can link to it and others can find it."
             },
             {
@@ -68,7 +68,7 @@
             {
               "id": "D1.5",
               "question": "Are the assay/measurement technique and protocol described?",
-              "answer_format": "BOOL + URL/ID to the protocol",
+              "answer_format": "BOOL + URL + PID to the protocol",
               "purpose": "Lets readers judge data quality, especially where there are no labels (e.g. unsupervised learning)."
             },
             {
@@ -110,7 +110,7 @@
             {
               "id": "D1.10",
               "question": "For RL, what is the source and version of the environment or simulator?",
-              "answer_format": "TEXT + URL/ID",
+              "answer_format": "TEXT + URL + PID",
               "purpose": "In RL the environment/simulator is the data source; this makes it identifiable and versioned."
             },
             {
@@ -122,7 +122,7 @@
             {
               "id": "D1.12",
               "question": "Is there a link to machine-readable dataset metadata?",
-              "answer_format": "URL/ID. Type: Croissant · RO-Crate · Other",
+              "answer_format": "URL + PID. Type: Croissant · RO-Crate · Other",
               "Type": [
                 "Croissant",
                 "RO-Crate",
@@ -366,7 +366,7 @@
             {
               "id": "D5.3",
               "question": "Where is it released?",
-              "answer_format": "URL/ID",
+              "answer_format": "URL + PID",
               "purpose": "Where to find the data (persistent ID preferred)."
             },
             {
@@ -717,7 +717,7 @@
             {
               "id": "O9.2",
               "question": "Where, and under what licence?",
-              "answer_format": "URL/ID + SPDX",
+              "answer_format": "URL + PID + SPDX",
               "purpose": "Where the configuration is and its reuse terms."
             }
           ]
@@ -902,7 +902,7 @@
             {
               "id": "M4.6",
               "question": "Where is it released?",
-              "answer_format": "URL/ID (GitHub, Zenodo DOI, Hugging Face, bio.tools ID, WorkflowHub)",
+              "answer_format": "URL + PID (GitHub, Zenodo DOI, Hugging Face, bio.tools ID, WorkflowHub)",
               "purpose": "Where the software/model is, ideally with persistent IDs."
             },
             {
@@ -1254,7 +1254,7 @@
             {
               "id": "E5.4",
               "question": "Where, and under what licence?",
-              "answer_format": "URL/ID + SPDX",
+              "answer_format": "URL + PID + SPDX",
               "purpose": "Location and reuse terms."
             }
           ]

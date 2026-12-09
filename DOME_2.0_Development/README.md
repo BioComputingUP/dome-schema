@@ -13,7 +13,7 @@ This folder has the DOME 2.0 questions that went out for review in the Google Fo
 | VOCAB | Fixed list: pick from set options (ontology-backed where possible) |
 | BOOL | Yes / No |
 | NUM | Number |
-| URL/ID | Link or persistent identifier (DOI, accession, bio.tools ID…) |
+| URL | Link (web address) |
 | PID | Persistent identifier (DOI, accession…) |
 | SPDX | Licence chosen from the standard SPDX licence list |
 | TABLE | Small structured table (e.g. class → count) |
