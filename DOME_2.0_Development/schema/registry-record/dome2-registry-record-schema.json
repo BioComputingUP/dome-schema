@@ -1,0 +1,1139 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://github.com/BioComputingUP/dome-schema/blob/main/DOME_2.0_Development/schema/registry-record/dome2-registry-record-schema.json",
+ "title": "DOME 2.0 registry record (practical layer, separate from the DOME questions)",
+ "description": "Practical fields a DOME Registry keeps about an entry: identifiers, publication, submission, curation workflow, versioning, provenance, score and legacy import. Field meanings and enum values follow the DOME Registry v3 data model verbatim (snake_case). Not yet merged with the DOME 2.0 entry: the link is identifiers.dome_entry_ref.",
+ "type": "object",
+ "additionalProperties": false,
+ "properties": {
+  "_comment": {
+   "type": "string"
+  },
+  "identifiers": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "shortid": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Public ID used in URLs and citations; never changes",
+     "x-registry-v3-source": "Entry.shortid",
+     "x-required-non-empty": true
+    },
+    "uuid": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uuid",
+     "description": "UUID; never changes",
+     "x-registry-v3-source": "Entry.uuid",
+     "x-required-non-empty": true
+    },
+    "schema_version": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "DOME question-set version the linked entry follows (e.g. 2.0.0-draft.1)",
+     "x-registry-v3-source": "Revision.schemaVersion",
+     "x-required-non-empty": true
+    },
+    "dome_entry_ref": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "PLACEHOLDER pointer to the DOME 2.0 entry (question answers) this record describes. Not yet merged: the entry is a separate document.",
+     "x-registry-v3-source": "Revision.content (replaced)",
+     "x-required-non-empty": true
+    }
+   },
+   "required": [
+    "shortid",
+    "uuid",
+    "schema_version",
+    "dome_entry_ref"
+   ],
+   "description": "Stable identifiers of the registry record",
+   "x-registry-v3-source": "Entry"
+  },
+  "publication": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Paper title",
+     "x-registry-v3-source": "Publication.title",
+     "x-required-non-empty": true
+    },
+    "authors": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Author list as one string",
+     "x-registry-v3-source": "Publication.authors",
+     "x-required-non-empty": true
+    },
+    "author_orcids": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$"
+     },
+     "description": "Author ORCID iDs (bare form) from Europe PMC or Crossref; never typed by hand",
+     "x-registry-v3-source": "Publication.authorOrcids"
+    },
+    "journal": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Journal or preprint server name as text",
+     "x-registry-v3-source": "Publication.journal",
+     "x-required-non-empty": true
+    },
+    "year": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^(\\d{4})?$",
+     "description": "Publication year",
+     "x-registry-v3-source": "Publication.year",
+     "x-required-non-empty": true
+    },
+    "doi": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "DOI (may be empty)",
+     "x-registry-v3-source": "Publication.doi"
+    },
+    "pmid": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "PubMed ID (may be empty)",
+     "x-registry-v3-source": "Publication.pmid"
+    },
+    "pmcid": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "PubMed Central ID (may be empty)",
+     "x-registry-v3-source": "Publication.pmcid"
+    },
+    "tags": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     },
+     "description": "Free tags",
+     "x-registry-v3-source": "Publication.tags"
+    },
+    "journal_link": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "journal_id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "NLM ID, 'server:<name>' or 'local:<slug>'",
+       "x-registry-v3-source": "Entry.journalId"
+      },
+      "kind": {
+       "enum": [
+        "journal",
+        "preprint",
+        "other",
+        null
+       ],
+       "description": "Kind of venue",
+       "x-registry-v3-source": "Journal.kind"
+      },
+      "source": {
+       "enum": [
+        "identifier",
+        "admin",
+        "import",
+        "none",
+        null
+       ],
+       "description": "How the journal link was set",
+       "x-registry-v3-source": "Entry.journalSource"
+      }
+     },
+     "description": "Link to the Registry's journal list",
+     "x-registry-v3-source": "Entry.journalId / journalSource / Journal.kind"
+    },
+    "normalised_ids": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "doi": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "x-registry-v3-source": "Entry.normalised.doi"
+      },
+      "pmid": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "x-registry-v3-source": "Entry.normalised.pmid"
+      },
+      "pmcid": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "x-registry-v3-source": "Entry.normalised.pmcid"
+      }
+     },
+     "description": "Cleaned identifiers used to spot duplicates",
+     "x-registry-v3-source": "Entry.normalised"
+    }
+   },
+   "required": [
+    "title",
+    "authors",
+    "journal",
+    "year"
+   ],
+   "description": "The publication the entry describes",
+   "x-registry-v3-source": "Revision.publication"
+  },
+  "submission": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "owner": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{24}$",
+       "description": "Registry account ID",
+       "x-registry-v3-source": "Person.id",
+       "x-required-non-empty": true
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Display name (only if the person chose to show it)",
+       "x-registry-v3-source": "Person.name / Account.displayName+showName"
+      },
+      "orcid": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$",
+       "description": "ORCID iD (bare form)",
+       "x-registry-v3-source": "Person.orcid / Account.orcid"
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "x-registry-v3-source": "Entry.ownerId",
+     "description": "Account that owns the entry"
+    },
+    "created_by": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "id": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{24}$",
+       "description": "Registry account ID",
+       "x-registry-v3-source": "Person.id",
+       "x-required-non-empty": true
+      },
+      "name": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Display name (only if the person chose to show it)",
+       "x-registry-v3-source": "Person.name / Account.displayName+showName"
+      },
+      "orcid": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$",
+       "description": "ORCID iD (bare form)",
+       "x-registry-v3-source": "Person.orcid / Account.orcid"
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "x-registry-v3-source": "Revision.createdBy",
+     "description": "Who created this version"
+    },
+    "submitter_is_author": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "Sender ticked 'I am an author of this paper'",
+     "x-registry-v3-source": "Revision.submitterIsAuthor"
+    }
+   },
+   "description": "Who owns and submitted the record",
+   "x-registry-v3-source": "Entry / Revision"
+  },
+  "curation": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "state": {
+     "enum": [
+      "draft",
+      "submitted",
+      "changes_requested",
+      "published",
+      "rejected",
+      "superseded",
+      null
+     ],
+     "description": "State of this version ('changes_requested' only on old rows, read as draft)",
+     "x-registry-v3-source": "Revision.state",
+     "x-required-non-empty": true
+    },
+    "public_status": {
+     "enum": [
+      "draft",
+      "submitted",
+      "published",
+      "rejected",
+      "removed",
+      null
+     ],
+     "description": "Status shown publicly (derived from state, withdrawn, hidden, purged)",
+     "x-registry-v3-source": "API status (derived)"
+    },
+    "submitted_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "When sent for review",
+     "x-registry-v3-source": "Revision.submittedAt"
+    },
+    "decided_by": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{24}$",
+     "description": "Reviewer who decided",
+     "x-registry-v3-source": "Revision.decidedBy"
+    },
+    "decided_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "When decided",
+     "x-registry-v3-source": "Revision.decidedAt"
+    },
+    "published_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "When released",
+     "x-registry-v3-source": "Revision.publishedAt"
+    },
+    "first_sent_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "First time the entry was sent for review",
+     "x-registry-v3-source": "Entry.sentAt"
+    },
+    "assigned_to": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{24}$",
+     "description": "Assigned curator",
+     "x-registry-v3-source": "Entry.assignedTo"
+    },
+    "locked": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "Locked against changes",
+     "x-registry-v3-source": "Entry.locked"
+    },
+    "hidden": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "by": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{24}$",
+       "description": "Account that made the change",
+       "x-registry-v3-source": "PublicMark.by",
+       "x-required-non-empty": true
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time",
+       "description": "When",
+       "x-registry-v3-source": "PublicMark.at",
+       "x-required-non-empty": true
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Reason shown publicly",
+       "x-registry-v3-source": "PublicMark.reason",
+       "x-required-non-empty": true
+      },
+      "role": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Role of the actor (missing on old rows)",
+       "x-registry-v3-source": "PublicMark.role"
+      }
+     },
+     "required": [
+      "by",
+      "at",
+      "reason"
+     ],
+     "x-registry-v3-source": "Revision.hidden",
+     "description": "One published version hidden"
+    },
+    "withdrawn": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "by": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{24}$",
+       "description": "Account that made the change",
+       "x-registry-v3-source": "PublicMark.by",
+       "x-required-non-empty": true
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time",
+       "description": "When",
+       "x-registry-v3-source": "PublicMark.at",
+       "x-required-non-empty": true
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Reason shown publicly",
+       "x-registry-v3-source": "PublicMark.reason",
+       "x-required-non-empty": true
+      },
+      "role": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Role of the actor (missing on old rows)",
+       "x-registry-v3-source": "PublicMark.role"
+      }
+     },
+     "required": [
+      "by",
+      "at",
+      "reason"
+     ],
+     "x-registry-v3-source": "Entry.withdrawn",
+     "description": "Entry removed: answers hidden, publication details kept"
+    },
+    "withdrawal_requested": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "by": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{24}$",
+       "description": "Account that made the change",
+       "x-registry-v3-source": "PublicMark.by",
+       "x-required-non-empty": true
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time",
+       "description": "When",
+       "x-registry-v3-source": "PublicMark.at",
+       "x-required-non-empty": true
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Reason shown publicly",
+       "x-registry-v3-source": "PublicMark.reason",
+       "x-required-non-empty": true
+      },
+      "role": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Role of the actor (missing on old rows)",
+       "x-registry-v3-source": "PublicMark.role"
+      }
+     },
+     "required": [
+      "by",
+      "at",
+      "reason"
+     ],
+     "x-registry-v3-source": "Entry.withdrawalRequested",
+     "description": "Owner asked for the entry to be flagged or removed"
+    },
+    "flag": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "by": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "pattern": "^[0-9a-f]{24}$",
+       "description": "Account that made the change",
+       "x-registry-v3-source": "PublicMark.by",
+       "x-required-non-empty": true
+      },
+      "at": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "format": "date-time",
+       "description": "When",
+       "x-registry-v3-source": "PublicMark.at",
+       "x-required-non-empty": true
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Reason shown publicly",
+       "x-registry-v3-source": "PublicMark.reason",
+       "x-required-non-empty": true
+      },
+      "role": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Role of the actor (missing on old rows)",
+       "x-registry-v3-source": "PublicMark.role"
+      },
+      "kind": {
+       "enum": [
+        "retracted",
+        "concern",
+        "other",
+        null
+       ],
+       "description": "Kind of notice",
+       "x-registry-v3-source": "Entry.flag.kind",
+       "x-required-non-empty": true
+      }
+     },
+     "required": [
+      "by",
+      "at",
+      "reason",
+      "kind"
+     ],
+     "description": "Public notice on a released entry",
+     "x-registry-v3-source": "Entry.flag"
+    },
+    "possible_duplicate_of": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{24}$"
+     },
+     "description": "Other entries for the same paper at send time (shown to reviewers only)",
+     "x-registry-v3-source": "Revision.possibleDuplicateOf"
+    },
+    "purged_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "Legal erasure date",
+     "x-registry-v3-source": "Entry.purgedAt"
+    }
+   },
+   "required": [
+    "state"
+   ],
+   "description": "Review workflow and public notices",
+   "x-registry-v3-source": "Revision.state / Entry flags"
+  },
+  "versioning": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "version_number": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "1, 2, 3 ... set on release",
+     "x-registry-v3-source": "Revision.versionNumber"
+    },
+    "published_versions": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Number of released versions",
+     "x-registry-v3-source": "Entry.publishedVersions"
+    },
+    "change_note": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "What changed in this version",
+     "x-registry-v3-source": "Revision.changeNote"
+    },
+    "based_on": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[0-9a-f]{24}$",
+     "description": "Version this one was copied from",
+     "x-registry-v3-source": "Revision.basedOn"
+    },
+    "rev": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Counter used to refuse stale saves",
+     "x-registry-v3-source": "Entry.rev / Revision.rev"
+    },
+    "created_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "Created",
+     "x-registry-v3-source": "createdAt",
+     "x-required-non-empty": true
+    },
+    "updated_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "Last updated",
+     "x-registry-v3-source": "updatedAt",
+     "x-required-non-empty": true
+    }
+   },
+   "required": [
+    "created_at",
+    "updated_at"
+   ],
+   "description": "Versions of the record",
+   "x-registry-v3-source": "Entry / Revision"
+  },
+  "provenance": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "is_ai_generated": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "Entry was made by AI",
+     "x-registry-v3-source": "Entry.isAiGenerated"
+    },
+    "authorship": {
+     "enum": [
+      "ai",
+      "human",
+      null
+     ],
+     "description": "Derived from per-answer provenance",
+     "x-registry-v3-source": "API authorship (derived)"
+    },
+    "answers": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "source": {
+        "enum": [
+         "manual",
+         "copilot",
+         "agent_skill",
+         "curator",
+         "v1_import",
+         "wizard",
+         null
+        ],
+        "description": "Where the answer came from",
+        "x-registry-v3-source": "AnswerProvenance.source",
+        "x-required-non-empty": true
+       },
+       "accepted_by": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^[0-9a-f]{24}$",
+        "description": "Who accepted an AI answer",
+        "x-registry-v3-source": "AnswerProvenance.acceptedBy"
+       },
+       "accepted_at": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "format": "date-time",
+        "description": "When accepted",
+        "x-registry-v3-source": "AnswerProvenance.acceptedAt"
+       },
+       "run_id": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "pattern": "^[0-9a-f]{24}$",
+        "description": "Copilot run that produced it",
+        "x-registry-v3-source": "AnswerProvenance.runId"
+       },
+       "model": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Model used",
+        "x-registry-v3-source": "AnswerProvenance.model"
+       },
+       "host": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Host, when a person used their own model",
+        "x-registry-v3-source": "AnswerProvenance.host"
+       },
+       "prompt_version": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Prompt version",
+        "x-registry-v3-source": "AnswerProvenance.promptVersion"
+       },
+       "quote": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Supporting quote from the paper",
+        "x-registry-v3-source": "AnswerProvenance.quote"
+       },
+       "page": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0,
+        "description": "Page of the quote",
+        "x-registry-v3-source": "AnswerProvenance.page"
+       },
+       "quote_verified": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Quote found in the document",
+        "x-registry-v3-source": "AnswerProvenance.quoteVerified"
+       },
+       "edited": {
+        "type": [
+         "boolean",
+         "null"
+        ],
+        "description": "Edited by a person after drafting",
+        "x-registry-v3-source": "AnswerProvenance.edited"
+       }
+      },
+      "required": [
+       "source"
+      ],
+      "description": "Per-answer provenance, keyed by DOME 2.0 field path (e.g. 'datasets[D1].identity.name')",
+      "x-registry-v3-source": "Revision.provenance"
+     },
+     "description": "Per-answer provenance, keyed by DOME 2.0 field path (e.g. 'datasets[D1].identity.name')",
+     "x-registry-v3-source": "Revision.provenance"
+    },
+    "copilot_run": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "provider": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Model provider",
+       "x-registry-v3-source": "CopilotRun.provider"
+      },
+      "model": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Model",
+       "x-registry-v3-source": "CopilotRun.model"
+      },
+      "prompt_version": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Prompt version",
+       "x-registry-v3-source": "CopilotRun.promptVersion"
+      },
+      "consent_version": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Consent text version accepted",
+       "x-registry-v3-source": "CopilotRun.consentVersion"
+      },
+      "task": {
+       "enum": [
+        "answers",
+        "details",
+        null
+       ],
+       "description": "What was drafted",
+       "x-registry-v3-source": "CopilotRun.task"
+      }
+     },
+     "description": "Summary of the Copilot run that drafted the entry, if any",
+     "x-registry-v3-source": "CopilotRun"
+    }
+   },
+   "description": "Where the answers came from",
+   "x-registry-v3-source": "Revision.provenance / Entry.isAiGenerated"
+  },
+  "score": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "version": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Scoring-rule version",
+     "x-registry-v3-source": "DomeScore.version"
+    },
+    "total": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Points scored",
+     "x-registry-v3-source": "DomeScore.total"
+    },
+    "max": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "Maximum points",
+     "x-registry-v3-source": "DomeScore.max"
+    },
+    "sections": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "done": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0,
+        "description": "Answered",
+        "x-registry-v3-source": "sections.done",
+        "x-required-non-empty": true
+       },
+       "skip": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 0,
+        "description": "Skipped",
+        "x-registry-v3-source": "sections.skip",
+        "x-required-non-empty": true
+       }
+      },
+      "required": [
+       "done",
+       "skip"
+      ],
+      "description": "Per-section counts",
+      "x-registry-v3-source": "DomeScore.sections"
+     },
+     "description": "Per-section counts",
+     "x-registry-v3-source": "DomeScore.sections"
+    },
+    "unreported": {
+     "type": [
+      "array",
+      "null"
+     ],
+     "items": {
+      "type": "string"
+     },
+     "description": "Field paths the score did not count",
+     "x-registry-v3-source": "API unreported"
+    }
+   },
+   "description": "Completeness score. v3 counts the 21 DOME 1 fields; the DOME 2.0 rule is not yet defined (see 'derived.completeness' in the question set).",
+   "x-registry-v3-source": "Revision.score (DomeScore)"
+  },
+  "legacy": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "v1_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "v1 record ID",
+     "x-registry-v3-source": "legacy.v1Id"
+    },
+    "source_hash": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Hash of the imported v1 record",
+     "x-registry-v3-source": "legacy.sourceHash"
+    },
+    "owner_orcid": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$",
+     "description": "v1 owner's ORCID (used for claiming)",
+     "x-registry-v3-source": "legacy.ownerOrcid"
+    },
+    "journal_text": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "v1 journal text",
+     "x-registry-v3-source": "legacy.journalText"
+    },
+    "score": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "v1 score",
+     "x-registry-v3-source": "legacy.score"
+    },
+    "list_score": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "description": "v1 list score",
+     "x-registry-v3-source": "legacy.listScore"
+    },
+    "created": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "v1 created",
+     "x-registry-v3-source": "legacy.created"
+    },
+    "updated": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date-time",
+     "description": "v1 updated",
+     "x-registry-v3-source": "legacy.updated"
+    }
+   },
+   "description": "The DOME Registry v1 record this one came from, if imported",
+   "x-registry-v3-source": "Entry.legacy"
+  }
+ },
+ "required": [
+  "identifiers",
+  "publication",
+  "curation",
+  "versioning"
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "identifiers": {
+  "shortid": "",
+  "uuid": null,
+  "schema_version": "",
+  "dome_entry_ref": ""
+ },
+ "publication": {
+  "title": "",
+  "authors": "",
+  "author_orcids": [],
+  "journal": "",
+  "year": "",
+  "doi": "",
+  "pmid": "",
+  "pmcid": "",
+  "tags": [],
+  "journal_link": {
+   "journal_id": "",
+   "kind": null,
+   "source": null
+  },
+  "normalised_ids": {
+   "doi": "",
+   "pmid": "",
+   "pmcid": ""
+  }
+ },
+ "submission": {
+  "owner": {
+   "id": null,
+   "name": "",
+   "orcid": null
+  },
+  "created_by": {
+   "id": null,
+   "name": "",
+   "orcid": null
+  },
+  "submitter_is_author": null
+ },
+ "curation": {
+  "state": null,
+  "public_status": null,
+  "submitted_at": null,
+  "decided_by": null,
+  "decided_at": null,
+  "published_at": null,
+  "first_sent_at": null,
+  "assigned_to": null,
+  "locked": null,
+  "hidden": {
+   "by": null,
+   "at": null,
+   "reason": "",
+   "role": ""
+  },
+  "withdrawn": {
+   "by": null,
+   "at": null,
+   "reason": "",
+   "role": ""
+  },
+  "withdrawal_requested": {
+   "by": null,
+   "at": null,
+   "reason": "",
+   "role": ""
+  },
+  "flag": {
+   "by": null,
+   "at": null,
+   "reason": "",
+   "role": "",
+   "kind": null
+  },
+  "possible_duplicate_of": [],
+  "purged_at": null
+ },
+ "versioning": {
+  "version_number": null,
+  "published_versions": null,
+  "change_note": "",
+  "based_on": null,
+  "rev": null,
+  "created_at": null,
+  "updated_at": null
+ },
+ "provenance": {
+  "is_ai_generated": null,
+  "authorship": null,
+  "answers": {},
+  "copilot_run": {
+   "provider": "",
+   "model": "",
+   "prompt_version": "",
+   "consent_version": "",
+   "task": null
+  }
+ },
+ "score": {
+  "version": null,
+  "total": null,
+  "max": null,
+  "sections": {},
+  "unreported": []
+ },
+ "legacy": {
+  "v1_id": "",
+  "source_hash": "",
+  "owner_orcid": null,
+  "journal_text": "",
+  "score": null,
+  "list_score": null,
+  "created": null,
+  "updated": null
+ }
+}

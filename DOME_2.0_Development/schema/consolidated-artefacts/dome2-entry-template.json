@@ -1,0 +1,461 @@
+{
+ "schema_version": "2.0.0-draft.1",
+ "variant": "consolidated-artefacts",
+ "profile": {
+  "paradigms": [],
+  "paradigms_other": "",
+  "task_types": [],
+  "task_types_other": "",
+  "data_modalities": [],
+  "data_modalities_other": "",
+  "foundation_model_use": null,
+  "multi_component": null
+ },
+ "datasets": [
+  {
+   "dataset_id": null,
+   "identity": {
+    "name": "",
+    "has_persistent_identifier": null,
+    "persistent_identifier": "",
+    "version": "",
+    "roles": []
+   },
+   "provenance": {
+    "origin": null,
+    "origin_reference": "",
+    "sources": [
+     {
+      "source_type": null,
+      "source_type_other": "",
+      "name": "",
+      "version_or_release": "",
+      "access_date": null,
+      "pid_or_url": ""
+     }
+    ],
+    "rl_environment": {
+     "environment_id": "",
+     "configuration": ""
+    },
+    "measurement_protocol": null,
+    "protocol_reference": ""
+   },
+   "content": {
+    "data_types": [],
+    "data_types_other": "",
+    "data_formats": [],
+    "data_formats_other": "",
+    "data_point_unit": null,
+    "data_point_unit_other": "",
+    "n_data_points": null,
+    "is_hierarchical": null,
+    "hierarchy_levels": [
+     {
+      "level": null,
+      "unit": null,
+      "unit_other": "",
+      "count": null,
+      "labels_at_this_level": null
+     }
+    ],
+    "technical_variation": {
+     "combines_sources": null,
+     "covariates_recorded": [],
+     "covariates_recorded_other": ""
+    },
+    "pretraining_corpus": {
+     "composition_reported": null,
+     "composition": "",
+     "filtering_criteria": "",
+     "size_before_filtering": null,
+     "size_after_filtering": null
+    },
+    "metadata_record": {
+     "url": "",
+     "standard": null,
+     "standard_other": ""
+    }
+   },
+   "labels": {
+    "target_types": [],
+    "label_status": null,
+    "n_labelled": null,
+    "n_unlabelled": null,
+    "label_sources": [],
+    "label_sources_other": "",
+    "class_counts": [
+     {
+      "label_level": "",
+      "class_name": "",
+      "n": null
+     }
+    ],
+    "class_balance_summary": "",
+    "continuous_target": {
+     "n_values": null,
+     "unit": "",
+     "min": null,
+     "max": null,
+     "mean": null,
+     "median": null,
+     "iqr_low": null,
+     "iqr_high": null,
+     "distribution_note": ""
+    }
+   },
+   "human_data": {
+    "human_subjects": null,
+    "consent_and_approval": [],
+    "deidentification": null
+   },
+   "availability": {
+    "release_status": null,
+    "not_released_reason": "",
+    "stable_entry_ids": null
+   }
+  }
+ ],
+ "splits": [
+  {
+   "split_id": null,
+   "datasets": [],
+   "used_by_components": [],
+   "design": {
+    "design": [],
+    "design_other": "",
+    "partition_sizes": [
+     {
+      "partition": null,
+      "partition_other": "",
+      "dataset": null,
+      "n": null
+     }
+    ],
+    "n_folds_or_repeats": null,
+    "ratio_rationale": "",
+    "tuning_independent_of_test": null,
+    "test_used_for_model_selection": null,
+    "split_levels": [],
+    "split_levels_other": "",
+    "strategy": [],
+    "strategy_other": "",
+    "strategy_reference": "",
+    "distribution_comparison": {
+     "compared": null,
+     "what_compared": [],
+     "what_compared_other": "",
+     "how_compared": [],
+     "how_compared_other": "",
+     "outcome": ""
+    }
+   },
+   "leakage": {
+    "partitions_independent": null,
+    "independence_check": "",
+    "redundancy_methods": [],
+    "redundancy_methods_other": "",
+    "redundancy_tool": "",
+    "similarity_metric": null,
+    "similarity_metric_other": "",
+    "similarity_threshold": null,
+    "n_removed": null,
+    "upstream_overlap": null,
+    "upstream_overlap_method": "",
+    "temporal_leakage_controlled": null,
+    "confounding": null,
+    "potential_confounders": "",
+    "representativeness": null,
+    "representativeness_note": ""
+   },
+   "availability": {
+    "splits_released": null
+   }
+  }
+ ],
+ "components": [
+  {
+   "component_id": null,
+   "name": "",
+   "role": null,
+   "role_other": "",
+   "inputs_from": [],
+   "training_status": null,
+   "optimisation": {
+    "algorithm": {
+     "classes": [],
+     "classes_other": "",
+     "novelty": null,
+     "novelty_justification": "",
+     "reimplementable_description": null,
+     "software": [
+      {
+       "library": "",
+       "version": "",
+       "documentation_url": ""
+      }
+     ]
+    },
+    "upstream": {
+     "uses_upstream_outputs": null,
+     "upstream_models": [
+      {
+       "name": "",
+       "version_or_checkpoint": "",
+       "pid_or_url": "",
+       "layer_used": "",
+       "embedding_dimension": null,
+       "access": null,
+       "api_identifier": "",
+       "access_date": null
+      }
+     ],
+     "adaptation": [],
+     "domain_similarity": null,
+     "domain_similarity_method": ""
+    },
+    "encoding": {
+     "input_encoding": [],
+     "input_encoding_other": "",
+     "tokenisation": "",
+     "preprocessing": [],
+     "preprocessing_other": "",
+     "preprocessing_details": "",
+     "fitted_on_training_only": null,
+     "fitted_on_what": "",
+     "multimodal_fusion": [],
+     "multimodal_fusion_other": "",
+     "missing_modality_handling": "",
+     "pretraining_objective": [],
+     "pretraining_objective_other": ""
+    },
+    "parameters": {
+     "n_parameters_total": null,
+     "n_parameters_trainable": null,
+     "parameters_note": "",
+     "hyperparameter_selection": [],
+     "structural_hyperparameters": {
+      "values": [
+       {
+        "name": "",
+        "value": ""
+       }
+      ],
+      "selection_method": []
+     },
+     "reward": {
+      "definition": "",
+      "objective_type": null,
+      "combination": "",
+      "reward_hacking_safeguards": ""
+     }
+    },
+    "features": {
+     "n_input_features": null,
+     "feature_selection_performed": null,
+     "feature_selection_method": "",
+     "feature_selection_training_only": null,
+     "n_selected_features": null
+    },
+    "fitting": {
+     "fit_risk_ratio": null,
+     "fit_assessment": [],
+     "regularisation": [],
+     "regularisation_other": ""
+    },
+    "reproducibility": {
+     "random_seeds": null,
+     "federated": {
+      "n_clients": null,
+      "aggregation": null,
+      "aggregation_other": "",
+      "heterogeneity": ""
+     }
+    },
+    "configuration": {
+     "config_reported": null,
+     "config_missing": ""
+    }
+   },
+   "model": {
+    "explainability": {
+     "interpretability_type": null,
+     "explanation_scope": [],
+     "explanation_methods": [],
+     "explanation_methods_other": "",
+     "explanation_validation": [],
+     "example_location": ""
+    },
+    "output": {
+     "output_types": [],
+     "output_types_other": "",
+     "output_meaning": "",
+     "evaluated_output": "",
+     "uncertainty_provided": null,
+     "uncertainty_method": null,
+     "uncertainty_method_other": "",
+     "uncertainty_calibration": null
+    },
+    "execution": {
+     "inference": {
+      "time_per_prediction": null,
+      "time_unit": null,
+      "input_size": "",
+      "hardware": null,
+      "hardware_other": "",
+      "hardware_model": "",
+      "memory_gb": null
+     },
+     "training_compute": [
+      {
+       "processor_type": null,
+       "hardware_model": "",
+       "n_devices": null,
+       "device_hours": null
+      }
+     ],
+     "energy": {
+      "energy_kwh": null,
+      "co2e_kg": null,
+      "estimation_method": ""
+     }
+    },
+    "availability": {
+     "source_code": null,
+     "trained_model": null,
+     "not_released_reason": null,
+     "not_released_reason_other": "",
+     "model_formats": [],
+     "model_formats_other": "",
+     "run_modes": [],
+     "documentation": [],
+     "environment_specification": null,
+     "environment_versions": "",
+     "intermediate_artefacts": null
+    }
+   }
+  }
+ ],
+ "evaluations": [
+  {
+   "evaluation_id": null,
+   "components": [],
+   "split": [],
+   "datasets": [],
+   "design": {
+    "methods": [],
+    "methods_other": "",
+    "group_definition": "",
+    "llm_judge": {
+     "judge_model": "",
+     "prompt_location": "",
+     "human_agreement": ""
+    },
+    "simulation": {
+     "simulator": "",
+     "simulator_version": "",
+     "realism_assessment": "",
+     "tested_on_real_data": null
+    },
+    "performance_levels": [],
+    "performance_levels_other": "",
+    "aggregation": "",
+    "independent_unit": "",
+    "pretrained_setting": [],
+    "representation_quality_evaluated": null,
+    "biological_validation": [],
+    "biological_validation_evidence": [
+     {
+      "reference": "",
+      "note": ""
+     }
+    ],
+    "cluster_stability": [],
+    "invalid_outputs": {
+     "assessed": null,
+     "how": [],
+     "how_other": "",
+     "rate_percent": null,
+     "scenarios": "",
+     "safeguards": []
+    }
+   },
+   "measures": {
+    "metrics": [
+     {
+      "metric": null,
+      "metric_other": "",
+      "value": null,
+      "dataset": null
+     }
+    ],
+    "test_class_balance": "",
+    "community_guideline": "",
+    "community_guideline_reference": "",
+    "failure_analysis": [],
+    "failure_analysis_criteria": ""
+   },
+   "comparison": {
+    "published_comparison": null,
+    "benchmarks": [
+     {
+      "name": "",
+      "pid_or_url": ""
+     }
+    ],
+    "comparison_fairness": null,
+    "benchmark_overlap_checked": null,
+    "baselines": [],
+    "baselines_other": ""
+   },
+   "confidence": {
+    "metric_uncertainty": null,
+    "uncertainty_estimation": [],
+    "superiority_claims": null,
+    "statistical_test": "",
+    "multiple_comparison_correction": null,
+    "n_independent_runs": null,
+    "run_variation": [],
+    "ground_truth_reliability": [],
+    "limitations_stated": null,
+    "limitations": ""
+   },
+   "availability": {
+    "predictions_released": null,
+    "per_item_mapping": null,
+    "fold_run_ids_included": null,
+    "evaluation_code_released": null,
+    "single_script_reproduction": null,
+    "llm_run_settings": {
+     "prompts_released": null,
+     "sampling_settings": ""
+    }
+   }
+  }
+ ],
+ "artefacts": [
+  {
+   "artefact_id": null,
+   "artefact_type": null,
+   "artefact_type_other": "",
+   "refers_to": [],
+   "access": null,
+   "locations": [
+    {
+     "pid_or_url": "",
+     "repository": null,
+     "repository_other": ""
+    }
+   ],
+   "version": "",
+   "licences": [],
+   "restriction_reason": ""
+  }
+ ],
+ "derived": {
+  "fit_risk_flags": null,
+  "leakage_risk_flags": null,
+  "reproducibility_tier": null,
+  "completeness": null
+ }
+}
