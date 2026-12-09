@@ -8,9 +8,6 @@ Everything here uses the 108 questions **exactly as sent in the four DOME 2.0 re
 | [`dome2-entry-schema.json`](dome2-entry-schema.json) | JSON Schema (Draft-07) for an entry answering the 108 questions. |
 | [`dome2-entry-template.json`](dome2-entry-template.json) | **Empty ("pure") entry.** Every question is present with an empty value. |
 | [`dome2-entry-annotated.json`](dome2-entry-annotated.json) | **Possible values.** It has the same shape as the template, but every value states the question, its answer format and what may be filled in. |
-| [`review_ratings_aggregate.json`](review_ratings_aggregate.json) | Aggregate importance ratings per question (n, mean, median, SD, % rated 4–5 and 1–2). |
-| [`build_from_form.py`](build_from_form.py) | Builds the files above and runs the tests. |
-| [`registry-record/`](registry-record/) + `build_registry_record.py` | Separate practical layer taken from the DOME Registry v3 data model: publication, submission, curation and versioning fields. It is not merged with the questions. |
 
 ## How the answer formats become JSON
 
@@ -63,25 +60,3 @@ Some questions are conditional in wording but have no earlier form question to d
 - E1.5 (no ground truth)
 
 No question is marked required, because the form did not mark any as required. Empty values (`""`, `null`, `[]`) mean "not answered".
-
-## Rebuild and test
-
-```bash
-python3 build_from_form.py                     # rebuild schema, template, annotated; run tests
-python3 build_from_form.py --from-md PATH/DOME2_question_set_review_version.md   # re-extract dome2-questions.json from the form text
-python3 build_registry_record.py
-```
-
-The tests check that:
-- the schema is valid and the empty template passes;
-- a fully answered entry passes, and so does one with several datasets and components;
-- an entry is rejected for:
-  - each conditional answer given when its condition is not met
-  - an option not in the form
-  - a BOOL other than Yes/No
-  - a missing question
-  - a question not in the form
-  - text in a number
-  - no datasets
-
-The tools need Python 3 and `jsonschema`.
