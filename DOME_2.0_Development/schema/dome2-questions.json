@@ -19,7 +19,7 @@
       "description": "Guidelines for ensuring the integrity, provenance and reusability of the data used for pretraining, training and evaluation. [per dataset consideration]",
       "subsections": [
         {
-          "title": "D1 Provenance (old 1.1)",
+          "title": "D1 Provenance",
           "questions": [
             {
               "id": "D1.1",
@@ -133,7 +133,7 @@
           ]
         },
         {
-          "title": "D2 Size and labels (replaces old 1.1 class counts / regression points)",
+          "title": "D2 Size and labels",
           "questions": [
             {
               "id": "D2.1",
@@ -213,7 +213,7 @@
           ]
         },
         {
-          "title": "D3 Data structure and partitioning (replaces old 1.2 Data splits)",
+          "title": "D3 Data structure and partitioning",
           "questions": [
             {
               "id": "D3.1",
@@ -288,7 +288,7 @@
           ]
         },
         {
-          "title": "D4 Independence and leakage (replaces old 1.3 Redundancy)",
+          "title": "D4 Independence and leakage",
           "questions": [
             {
               "id": "D4.1",
@@ -342,7 +342,7 @@
           ]
         },
         {
-          "title": "D5 Data availability (old 1.4)",
+          "title": "D5 Data availability",
           "questions": [
             {
               "id": "D5.1",
@@ -390,7 +390,7 @@
       "description": "Guidelines for ensuring transparent and robust training of each model component.",
       "subsections": [
         {
-          "title": "O1 Algorithm (old 2.1)",
+          "title": "O1 Algorithm",
           "questions": [
             {
               "id": "O1.1",
@@ -448,7 +448,7 @@
           ]
         },
         {
-          "title": "O2 Upstream models and pretrained inputs (replaces old 2.2 Meta-predictions)",
+          "title": "O2 Upstream models and pretrained inputs",
           "questions": [
             {
               "id": "O2.1",
@@ -497,7 +497,7 @@
           ]
         },
         {
-          "title": "O3 Data encoding and preprocessing (old 2.3)",
+          "title": "O3 Data encoding and preprocessing",
           "questions": [
             {
               "id": "O3.1",
@@ -566,7 +566,7 @@
           ]
         },
         {
-          "title": "O4 Parameters and structural hyperparameters (old 2.4)",
+          "title": "O4 Parameters and structural hyperparameters",
           "questions": [
             {
               "id": "O4.1",
@@ -615,7 +615,7 @@
           ]
         },
         {
-          "title": "O5 Features (old 2.5)",
+          "title": "O5 Features",
           "questions": [
             {
               "id": "O5.1",
@@ -638,7 +638,7 @@
           ]
         },
         {
-          "title": "O6 Fitting (old 2.6; reworked)",
+          "title": "O6 Fitting",
           "questions": [
             {
               "id": "O6.1",
@@ -663,7 +663,7 @@
           ]
         },
         {
-          "title": "O7 Regularisation (old 2.7)",
+          "title": "O7 Regularisation",
           "questions": [
             {
               "id": "O7.1",
@@ -683,7 +683,7 @@
           ]
         },
         {
-          "title": "O8 Training reproducibility (new)",
+          "title": "O8 Training reproducibility",
           "questions": [
             {
               "id": "O8.1",
@@ -700,7 +700,7 @@
           ]
         },
         {
-          "title": "O9 Availability of configuration (old 2.8)",
+          "title": "O9 Availability of configuration",
           "questions": [
             {
               "id": "O9.1",
@@ -729,7 +729,7 @@
       "description": "Guidelines for ensuring a comprehensive description and dissemination of the final model so others can reuse it. [per component]",
       "subsections": [
         {
-          "title": "M1 Explainability (old 3.1)",
+          "title": "M1 Explainability",
           "questions": [
             {
               "id": "M1.1",
@@ -770,7 +770,7 @@
           ]
         },
         {
-          "title": "M2 Output (old 3.2)",
+          "title": "M2 Output",
           "questions": [
             {
               "id": "M2.1",
@@ -804,7 +804,7 @@
           ]
         },
         {
-          "title": "M3 Execution and compute (old 3.3)",
+          "title": "M3 Execution and compute",
           "questions": [
             {
               "id": "M3.1",
@@ -833,7 +833,7 @@
           ]
         },
         {
-          "title": "M4 Availability of software and model (old 3.4)",
+          "title": "M4 Availability of software and model",
           "questions": [
             {
               "id": "M4.1",
@@ -926,7 +926,7 @@
       "description": "Guidelines for ensuring a fair and comprehensive assessment of model performance. Each answer references the dataset IDs from D1.1.",
       "subsections": [
         {
-          "title": "E1 Evaluation method (old 4.1)",
+          "title": "E1 Evaluation method",
           "questions": [
             {
               "id": "E1.1",
@@ -1051,7 +1051,7 @@
           ]
         },
         {
-          "title": "E2 Performance measures (old 4.2)",
+          "title": "E2 Performance measures",
           "questions": [
             {
               "id": "E2.1",
@@ -1143,7 +1143,7 @@
           ]
         },
         {
-          "title": "E3 Comparison (old 4.3)",
+          "title": "E3 Comparison",
           "questions": [
             {
               "id": "E3.1",
@@ -1168,7 +1168,7 @@
           ]
         },
         {
-          "title": "E4 Confidence (old 4.4)",
+          "title": "E4 Confidence",
           "questions": [
             {
               "id": "E4.1",
@@ -1226,7 +1226,7 @@
           ]
         },
         {
-          "title": "E5 Availability of evaluation (old 4.5)",
+          "title": "E5 Availability of evaluation",
           "questions": [
             {
               "id": "E5.1",
