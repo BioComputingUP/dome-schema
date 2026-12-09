@@ -6,6 +6,7 @@ The DOME 2.0 question set and the JSON Schemas generated from it. This is a draf
 
 | File | Purpose |
 |---|---|
+| `dome2-questions.json` | **Start here: the questions, easy to read.** Data → Optimisation → Model → Evaluation, then the publication profile. Each question gives only the question, the answer type, its fixed options, when it is shown, and its tier. |
 | `dome2-question-set.json` | **The full question set.** Every question has its text, help, answer type, allowed values, tier, gate (when it is shown), repeat level, the review question(s) it came from, aggregate rating, and the reason for any change. No numbering: questions are identified by semantic paths such as `datasets[].labels.label_status`. |
 | `CHANGELOG_from_review_set.md` | Each of the 108 review questions mapped to its new field(s), with action (kept, reworded, split, merged, gated, replaced, folded…), tier and reason. Also lists the questions that are new. |
 | `review_ratings_aggregate.json` | Aggregate importance ratings per review question (n, mean, median, SD, % rated 4–5 and 1–2). There is no response-level data. |
@@ -84,6 +85,7 @@ The JSON files are generated; do not edit them by hand. Edit `author_question_se
 ```bash
 cd DOME_2.0_Development/schema
 python3 author_question_set.py      # -> dome2-question-set.json, CHANGELOG_from_review_set.md
+python3 make_readable.py            # -> dome2-questions.json (readable version)
 python3 build_schema.py             # -> both variants: schema, draft schema, template, annotated
 python3 make_examples.py            # -> worked example per variant
 python3 build_registry_record.py    # -> registry-record/*

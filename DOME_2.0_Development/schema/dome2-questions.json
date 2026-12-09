@@ -1,0 +1,2921 @@
+{
+  "title": "DOME 2.0 question set",
+  "version": "2.0.0-draft.1",
+  "how_to_read": [
+    "Data, Optimisation, Model and Evaluation are answered once per dataset, per model component and per evaluation, so papers with several datasets or models are covered.",
+    "'only_if' means the question is shown only when that condition is met; otherwise skip it.",
+    "tier: core = must answer, recommended = should answer, optional = answer if known.",
+    "The full machine-readable version with gating logic, provenance and ratings is dome2-question-set.json."
+  ],
+  "Data (once per dataset)": {
+    "Dataset": [
+      {
+        "question": "Dataset ID within this entry (D1, D2, ...)",
+        "answer": "ID",
+        "tier": "core"
+      }
+    ],
+    "Identity and role": [
+      {
+        "question": "Dataset name",
+        "answer": "Short text",
+        "tier": "core"
+      },
+      {
+        "question": "Does the dataset have a persistent identifier?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No identifier exists",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Persistent identifier (DOI, accession) or stable URL",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "only_if": "Shown if the dataset has a persistent identifier.",
+        "tier": "core"
+      },
+      {
+        "question": "Dataset version, release or download date",
+        "answer": "Short text",
+        "tier": "core"
+      },
+      {
+        "question": "What role(s) does this dataset play in the study?",
+        "answer": "Pick one or more",
+        "options": [
+          "Pretraining",
+          "Training",
+          "Fine-tuning",
+          "Validation / tuning",
+          "Internal test",
+          "External / independent test",
+          "RL environment / simulator / reward data",
+          "Benchmark",
+          "Reference for downstream analysis or biological validation",
+          "Not reported"
+        ],
+        "tier": "core"
+      }
+    ],
+    "Provenance": [
+      {
+        "question": "Is the data new or reused?",
+        "answer": "Pick one",
+        "options": [
+          "Generated in this study",
+          "Reused as published",
+          "Reused and modified (subset, relabelled, merged)",
+          "Recognised community benchmark",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Publication or record describing the original data",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "only_if": "Shown if the data is reused.",
+        "tier": "optional"
+      },
+      {
+        "question": "Where does the data come from? Add one row per source.",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Source type",
+            "answer": "Pick one",
+            "options": [
+              "Direct experiment / measurement",
+              "Manual curation",
+              "Automated or AI-assisted extraction",
+              "Public database",
+              "Publication / supplementary data",
+              "Simulation / synthetic",
+              "Output of another model",
+              "RL environment / simulator",
+              "Other (specify)"
+            ],
+            "tier": "core"
+          },
+          {
+            "question": "Name (database, model, simulator, study)",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Release / version",
+            "answer": "Short text",
+            "tier": "recommended"
+          },
+          {
+            "question": "Download or access date",
+            "answer": "Date (YYYY, YYYY-MM or YYYY-MM-DD)",
+            "tier": "recommended"
+          },
+          {
+            "question": "Persistent identifier or URL",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "recommended"
+          }
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Is the measurement technique and protocol described?",
+        "answer": "Pick one",
+        "options": [
+          "Fully described",
+          "Partially described",
+          "Not described",
+          "Not reported"
+        ],
+        "only_if": "Shown if the data was generated or modified in this study.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Protocol reference (protocols.io, method paper, SOP)",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "only_if": "Shown if the protocol is described.",
+        "tier": "optional"
+      }
+    ],
+    "Provenance: RL environment configuration": [
+      {
+        "question": "Environment identifier (e.g. Gymnasium ID, simulator release DOI)",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "tier": "optional"
+      },
+      {
+        "question": "Configuration (episode settings, observation/action spaces, seeds)",
+        "answer": "Free text",
+        "tier": "optional"
+      }
+    ],
+    "Content, type and structure": [
+      {
+        "question": "What type(s) of data are they?",
+        "answer": "Pick one or more",
+        "options": [
+          "Protein sequence",
+          "Nucleic acid sequence",
+          "3D structure",
+          "Gene expression / counts",
+          "Variant / genotype",
+          "Mass spectrometry / proteomics",
+          "Metabolomics",
+          "Image",
+          "Time series / signal",
+          "Tabular clinical / phenotypic",
+          "Text",
+          "Small-molecule structure",
+          "Graph / network",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "In which file format(s) is the data provided?",
+        "answer": "Pick one or more",
+        "options": [
+          "FASTA",
+          "FASTQ",
+          "PDB",
+          "mmCIF",
+          "BAM / CRAM",
+          "VCF",
+          "h5ad / AnnData",
+          "HDF5",
+          "CSV / TSV",
+          "Parquet",
+          "DICOM",
+          "OME-TIFF / TIFF",
+          "JSON",
+          "SDF / SMILES",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "What is one data point?",
+        "answer": "Pick one",
+        "options": [
+          "Species / taxon",
+          "Individual / patient",
+          "Sample",
+          "Timepoint",
+          "Tissue block",
+          "Slide",
+          "Field of view",
+          "Tile / patch",
+          "Cell",
+          "Protein family",
+          "Protein / gene",
+          "Variant / mutation",
+          "Sequence",
+          "Structure",
+          "Molecule",
+          "Episode / trajectory",
+          "Token",
+          "Publication / experiment",
+          "Data point (row)",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "How many data points are there?",
+        "answer": "Whole number",
+        "tier": "core"
+      },
+      {
+        "question": "Is the data hierarchically structured (e.g. cells within slides within patients)?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "List the levels from top to bottom, with counts",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Level position (1 = top)",
+            "answer": "Whole number",
+            "tier": "core"
+          },
+          {
+            "question": "Unit at this level",
+            "answer": "Pick one",
+            "options": [
+              "Species / taxon",
+              "Individual / patient",
+              "Sample",
+              "Timepoint",
+              "Tissue block",
+              "Slide",
+              "Field of view",
+              "Tile / patch",
+              "Cell",
+              "Protein family",
+              "Protein / gene",
+              "Variant / mutation",
+              "Sequence",
+              "Structure",
+              "Molecule",
+              "Episode / trajectory",
+              "Token",
+              "Publication / experiment",
+              "Data point (row)",
+              "Other (specify)"
+            ],
+            "tier": "core"
+          },
+          {
+            "question": "Count",
+            "answer": "Whole number",
+            "tier": "core"
+          },
+          {
+            "question": "Are labels given at this level?",
+            "answer": "Pick one",
+            "options": [
+              "Yes",
+              "No",
+              "Not reported",
+              "Not applicable"
+            ],
+            "tier": "optional"
+          }
+        ],
+        "only_if": "Shown if the data is hierarchical.",
+        "tier": "recommended"
+      }
+    ],
+    "Content, type and structure: Technical variation": [
+      {
+        "question": "Does the data combine several sites, batches, instruments or modalities?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Which technical covariates were recorded?",
+        "answer": "Pick one or more",
+        "options": [
+          "Site / centre",
+          "Instrument / scanner",
+          "Batch / run",
+          "Operator",
+          "Sample preparation",
+          "Staining",
+          "Fixation",
+          "Processing pipeline / protocol version",
+          "Modality",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if the data combines sources.",
+        "tier": "recommended"
+      }
+    ],
+    "Content, type and structure: Pretraining corpus": [
+      {
+        "question": "Are the corpus composition and filtering reported?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Composition (e.g. taxonomic or family make-up, length distribution, redundancy)",
+        "answer": "Free text",
+        "only_if": "Shown if reported.",
+        "tier": "optional"
+      },
+      {
+        "question": "Filtering criteria (identity thresholds, quality filters, deduplication)",
+        "answer": "Free text",
+        "only_if": "Shown if reported.",
+        "tier": "optional"
+      },
+      {
+        "question": "Corpus size before filtering",
+        "answer": "Whole number",
+        "tier": "optional"
+      },
+      {
+        "question": "Corpus size after filtering",
+        "answer": "Whole number",
+        "tier": "optional"
+      }
+    ],
+    "Content, type and structure: Machine-readable metadata": [
+      {
+        "question": "Link to machine-readable dataset metadata",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "tier": "recommended"
+      },
+      {
+        "question": "Metadata standard used",
+        "answer": "Pick one",
+        "options": [
+          "Croissant",
+          "RO-Crate",
+          "DATS",
+          "Schema.org Dataset",
+          "FAIRsharing record",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      }
+    ],
+    "Targets and labels": [
+      {
+        "question": "What does the model learn to predict from this dataset (the target)?",
+        "answer": "Pick one or more",
+        "options": [
+          "Categorical (class labels)",
+          "Continuous value",
+          "Ordinal",
+          "Time-to-event",
+          "Structured output (sequence, structure, graph)",
+          "Per-position / per-element labels",
+          "Action / policy (RL)",
+          "No target (representation learning, clustering, generative pretraining)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "How much of the data is labelled?",
+        "answer": "Pick one",
+        "options": [
+          "Fully labelled",
+          "Fully labelled, noisy or uncertain labels",
+          "Partially labelled",
+          "Weak / bag-level labels",
+          "Reward signal only",
+          "Not reported"
+        ],
+        "only_if": "Shown unless the dataset has no target.",
+        "tier": "core"
+      },
+      {
+        "question": "Number of labelled data points",
+        "answer": "Whole number",
+        "only_if": "Shown if partially or weakly labelled.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Number of unlabelled data points",
+        "answer": "Whole number",
+        "only_if": "Shown if partially or weakly labelled.",
+        "tier": "recommended"
+      },
+      {
+        "question": "How were the labels or ground truth obtained?",
+        "answer": "Pick one or more",
+        "options": [
+          "Experimental measurement",
+          "Expert / manual annotation",
+          "Database annotation",
+          "Automated or AI-assisted extraction (with or without manual check)",
+          "Computational prediction",
+          "Proxy / derived label",
+          "Clinical follow-up / outcome",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown unless the dataset has no target.",
+        "tier": "core"
+      },
+      {
+        "question": "Class counts (one row per class; add a level column for multi-level labels)",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Label level (for hierarchical labels)",
+            "answer": "Short text",
+            "tier": "optional"
+          },
+          {
+            "question": "Class",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Number of data points",
+            "answer": "Whole number",
+            "tier": "core"
+          }
+        ],
+        "only_if": "Shown if the target is categorical.",
+        "tier": "optional"
+      },
+      {
+        "question": "Short summary of class balance (alternative to a long table)",
+        "answer": "Short text",
+        "only_if": "Shown if the target is categorical.",
+        "tier": "optional"
+      }
+    ],
+    "Targets and labels: Continuous target summary": [
+      {
+        "question": "Number of values",
+        "answer": "Whole number",
+        "tier": "optional"
+      },
+      {
+        "question": "Unit",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Minimum",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "Maximum",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "Mean",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "Median",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "Lower quartile",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "Upper quartile",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "Shape of the distribution (skew, outliers)",
+        "answer": "Short text",
+        "tier": "optional"
+      }
+    ],
+    "Human-subject data": [
+      {
+        "question": "Does the dataset contain data derived from human individuals?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Which consent and ethics information is stated?",
+        "answer": "Pick one or more",
+        "options": [
+          "Informed consent stated",
+          "Ethics approval stated",
+          "Consent waiver / public-domain data",
+          "Not reported"
+        ],
+        "only_if": "Shown if the data comes from human individuals.",
+        "tier": "recommended"
+      },
+      {
+        "question": "How are individuals' identifiers handled?",
+        "answer": "Pick one",
+        "options": [
+          "Anonymised",
+          "Pseudonymised / coded identifiers",
+          "Identifiable (controlled access only)",
+          "Not reported"
+        ],
+        "only_if": "Shown if the data comes from human individuals.",
+        "tier": "recommended"
+      }
+    ],
+    "Data availability": [
+      {
+        "question": "Is the data available, and how?",
+        "answer": "Pick one",
+        "options": [
+          "Public, open access",
+          "Public, controlled access (e.g. EGA, dbGaP)",
+          "Available on request",
+          "Restricted (trusted research / secure processing environment)",
+          "Not released",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Why is it not openly available?",
+        "answer": "Short text",
+        "only_if": "Shown if not openly available.",
+        "tier": "optional"
+      },
+      {
+        "question": "Does every data entry have a stable identifier within the dataset, so predictions can be mapped back to it?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Where is the data released?",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Persistent identifier or URL (DOI, accession, repository URL)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Repository / archive",
+            "answer": "Pick one",
+            "options": [
+              "Zenodo",
+              "Figshare",
+              "GitHub",
+              "GitLab / Codeberg",
+              "Software Heritage",
+              "Hugging Face",
+              "EMBL-EBI / ENA archive",
+              "PDB / wwPDB",
+              "bio.tools",
+              "WorkflowHub",
+              "Docker Hub / quay.io",
+              "BioImage Model Zoo",
+              "Kaggle",
+              "Institutional repository",
+              "Journal supplement",
+              "Other (specify)"
+            ],
+            "tier": "recommended"
+          },
+          {
+            "question": "Version, release or tag",
+            "answer": "Short text",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if the data is publicly available.",
+        "tier": "core"
+      },
+      {
+        "question": "Under what licence(s)? Use SPDX identifiers; several are allowed if parts differ.",
+        "answer": "Licence(s): SPDX IDs, or Inherited from source / Not stated / Proprietary / Other",
+        "only_if": "Shown if the data is publicly available.",
+        "tier": "core"
+      }
+    ]
+  },
+  "Data: partitioning and leakage (once per split scheme)": {
+    "Split scheme": [
+      {
+        "question": "Split scheme ID (S1, S2, ...)",
+        "answer": "ID",
+        "tier": "core"
+      },
+      {
+        "question": "Which dataset(s) does this split scheme partition?",
+        "answer": "Pick one or more of this entry's datasets (D1, D2, ...)",
+        "tier": "core"
+      },
+      {
+        "question": "Which component(s) were trained or tuned with it?",
+        "answer": "Pick one or more of this entry's model components (C1, C2, ...)",
+        "tier": "recommended"
+      }
+    ],
+    "Partition design": [
+      {
+        "question": "How was the data partitioned?",
+        "answer": "Pick one or more",
+        "options": [
+          "Fixed train / (validation) / test",
+          "k-fold cross-validation",
+          "Nested cross-validation",
+          "Group-based cross-validation",
+          "Leave-one-group-out",
+          "Bootstrap / resampling",
+          "Train + external test set",
+          "Temporal split",
+          "No partition (all data used, e.g. clustering)",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "How large is each partition? One row per partition (and per dataset if several).",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Partition",
+            "answer": "Pick one",
+            "options": [
+              "Pretraining",
+              "Training",
+              "Validation / tuning",
+              "Test",
+              "External test",
+              "Cross-validation fold",
+              "Other (specify)"
+            ],
+            "tier": "core"
+          },
+          {
+            "question": "Dataset",
+            "answer": "Pick one of this entry's datasets (D1, D2, ...)",
+            "tier": "recommended"
+          },
+          {
+            "question": "Number of data points",
+            "answer": "Whole number",
+            "tier": "core"
+          }
+        ],
+        "only_if": "Shown unless no partition was made.",
+        "tier": "core"
+      },
+      {
+        "question": "Number of folds or resampling repeats",
+        "answer": "Whole number",
+        "only_if": "Shown for cross-validation or resampling.",
+        "tier": "optional"
+      },
+      {
+        "question": "How was the partition ratio chosen?",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "How were tuning decisions kept independent of the final test data?",
+        "answer": "Pick one",
+        "options": [
+          "Separate validation / tuning set",
+          "Cross-validation within the training data",
+          "No tuning was done",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Was the final test data used in any way for model selection (hyperparameters, features, early stopping, architecture)?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "At what unit or level was the split made?",
+        "answer": "Pick one or more",
+        "options": [
+          "Data point",
+          "Sample",
+          "Individual / patient",
+          "Site / batch",
+          "Time",
+          "Chromosome / genomic region",
+          "Protein family",
+          "Sequence-similarity cluster",
+          "Structure-similarity cluster",
+          "Chemical scaffold",
+          "Species / taxon",
+          "Publication / source study",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown unless no partition was made.",
+        "tier": "core"
+      },
+      {
+        "question": "What splitting strategy was used?",
+        "answer": "Pick one or more",
+        "options": [
+          "Random",
+          "Stratified",
+          "Grouped",
+          "Similarity-clustered",
+          "Temporal",
+          "Site / batch hold-out",
+          "Scaffold",
+          "Published / community split",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown unless no partition was made.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Reference for the published split",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "only_if": "Shown if a published split was used.",
+        "tier": "optional"
+      }
+    ],
+    "Partition design: Comparison of partitions": [
+      {
+        "question": "Were the data distributions across partitions compared?",
+        "answer": "Pick one",
+        "options": [
+          "Compared and shown (plot / table)",
+          "Compared, not shown",
+          "Not compared",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "What was compared?",
+        "answer": "Pick one or more",
+        "options": [
+          "Labels / class balance",
+          "Feature distributions",
+          "Covariates / metadata",
+          "Embedding space",
+          "Sequence or structural similarity",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if compared.",
+        "tier": "optional"
+      },
+      {
+        "question": "How?",
+        "answer": "Pick one or more",
+        "options": [
+          "Plot",
+          "Statistical test",
+          "Summary statistics",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if compared.",
+        "tier": "optional"
+      },
+      {
+        "question": "What was the outcome?",
+        "answer": "Short text",
+        "only_if": "Shown if compared.",
+        "tier": "optional"
+      }
+    ],
+    "Independence and leakage": [
+      {
+        "question": "Are the partitions independent at the split level(s) given above?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "How was independence checked?",
+        "answer": "Short text",
+        "only_if": "Shown if the partitions are independent.",
+        "tier": "recommended"
+      },
+      {
+        "question": "How was redundancy between partitions reduced?",
+        "answer": "Pick one or more",
+        "options": [
+          "Sequence-identity clustering",
+          "Structural-similarity clustering",
+          "Scaffold grouping",
+          "Exact de-duplication",
+          "Near-duplicate removal",
+          "Metadata-based grouping (patient, batch)",
+          "Embedding / dimensionality-reduction based",
+          "None",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Tool used (e.g. MMseqs2, CD-HIT, Foldseek, RDKit)",
+        "answer": "Short text",
+        "only_if": "Shown if redundancy was reduced.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Similarity metric",
+        "answer": "Pick one",
+        "options": [
+          "Sequence identity (%)",
+          "TM-score",
+          "RMSD",
+          "Tanimoto",
+          "Embedding distance",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if redundancy was reduced.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Threshold",
+        "answer": "Number",
+        "only_if": "Shown if redundancy was reduced.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Number of items removed or regrouped",
+        "answer": "Whole number",
+        "only_if": "Shown if redundancy was reduced.",
+        "tier": "optional"
+      },
+      {
+        "question": "Was overlap between the test data and the training data of any upstream or pretrained model checked?",
+        "answer": "Pick one",
+        "options": [
+          "Overlap found and removed",
+          "Overlap found and kept (stated)",
+          "Checked, no overlap",
+          "Not checked",
+          "Not possible (upstream training data unknown)",
+          "Not reported"
+        ],
+        "only_if": "Shown if a pretrained or foundation model is used.",
+        "tier": "core"
+      },
+      {
+        "question": "How was overlap checked?",
+        "answer": "Short text",
+        "only_if": "Shown if overlap was checked.",
+        "tier": "optional"
+      },
+      {
+        "question": "Was temporal leakage controlled (e.g. test data released after the training cut-off)?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Were technical covariates checked for confounding with labels or partitions?",
+        "answer": "Pick one",
+        "options": [
+          "Checked, not confounded",
+          "Checked, confounded and mitigated",
+          "Checked, confounded, not mitigated",
+          "Not checked",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Known or suspected confounders",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Does the data represent the population or setting the model is intended for?",
+        "answer": "Pick one",
+        "options": [
+          "Yes, argued with evidence",
+          "Partially / known gaps stated",
+          "Not discussed",
+          "Not reported"
+        ],
+        "tier": "optional"
+      },
+      {
+        "question": "Known gaps or comparison with related datasets",
+        "answer": "Short text",
+        "tier": "optional"
+      }
+    ],
+    "Split availability": [
+      {
+        "question": "Are the exact partitions released?",
+        "answer": "Pick one",
+        "options": [
+          "All partitions / folds released",
+          "Partially released",
+          "Regenerable from released code and seed",
+          "Not released",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Where are the partitions released?",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Persistent identifier or URL (DOI, accession, repository URL)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Repository / archive",
+            "answer": "Pick one",
+            "options": [
+              "Zenodo",
+              "Figshare",
+              "GitHub",
+              "GitLab / Codeberg",
+              "Software Heritage",
+              "Hugging Face",
+              "EMBL-EBI / ENA archive",
+              "PDB / wwPDB",
+              "bio.tools",
+              "WorkflowHub",
+              "Docker Hub / quay.io",
+              "BioImage Model Zoo",
+              "Kaggle",
+              "Institutional repository",
+              "Journal supplement",
+              "Other (specify)"
+            ],
+            "tier": "recommended"
+          },
+          {
+            "question": "Version, release or tag",
+            "answer": "Short text",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if released.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Under what licence(s)? Use SPDX identifiers; several are allowed if parts differ.",
+        "answer": "Licence(s): SPDX IDs, or Inherited from source / Not stated / Proprietary / Other",
+        "only_if": "Shown if released.",
+        "tier": "recommended"
+      }
+    ]
+  },
+  "Optimisation (once per model component)": {
+    "Model component": [
+      {
+        "question": "Component ID (C1, C2, ...)",
+        "answer": "ID",
+        "tier": "core"
+      },
+      {
+        "question": "Component name",
+        "answer": "Short text",
+        "tier": "core"
+      },
+      {
+        "question": "What role does this component play?",
+        "answer": "Pick one",
+        "options": [
+          "End-to-end model (single component)",
+          "Pretrained / foundation model",
+          "Feature extractor / embedding generator",
+          "Task head / predictor",
+          "Pre- or post-processing model",
+          "Ensemble member",
+          "Meta-predictor / aggregator",
+          "Generator",
+          "Policy / agent",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "What does it take input from (dataset and/or component IDs)?",
+        "answer": "Pick one or more of this entry's datasets (D1, D2, ...) or model components (C1, C2, ...)",
+        "tier": "core"
+      },
+      {
+        "question": "How was this component obtained?",
+        "answer": "Pick one",
+        "options": [
+          "Trained from scratch",
+          "Pretrained, used as-is (frozen)",
+          "Pretrained and fine-tuned",
+          "Not trained (rule-based / fixed parameters)",
+          "Not reported"
+        ],
+        "tier": "core"
+      }
+    ],
+    "Algorithm": [
+      {
+        "question": "What is the algorithm class?",
+        "answer": "Pick one or more",
+        "options": [
+          "Linear / logistic regression",
+          "Regularised linear (lasso, ridge, elastic net)",
+          "Decision tree",
+          "Tree ensemble (random forest, gradient boosting)",
+          "Support vector machine",
+          "k-nearest neighbours",
+          "Naive Bayes / Bayesian model",
+          "Gaussian process",
+          "Multilayer perceptron (MLP)",
+          "Convolutional neural network (CNN)",
+          "Recurrent network (RNN / LSTM / GRU)",
+          "Transformer",
+          "Graph neural network",
+          "Autoencoder / VAE",
+          "Diffusion model",
+          "GAN",
+          "Normalising flow",
+          "Clustering (k-means, hierarchical, Leiden, GMM)",
+          "Matrix factorisation (PCA, NMF)",
+          "Manifold embedding (UMAP, t-SNE)",
+          "RL algorithm (policy gradient, Q-learning, PPO)",
+          "Large language model",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Is the algorithm new?",
+        "answer": "Pick one",
+        "options": [
+          "Established, used as published",
+          "Modified existing algorithm",
+          "Novel combination of existing algorithms",
+          "New algorithm (first described in this work)",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Why was it chosen over established alternatives?",
+        "answer": "Free text",
+        "only_if": "Shown if not established.",
+        "tier": "optional"
+      },
+      {
+        "question": "Is the description detailed enough to re-implement it?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if not established.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Framework / library and version (one row each)",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Library / framework",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Version",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Documentation link",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "optional"
+          }
+        ],
+        "tier": "core"
+      }
+    ],
+    "Upstream models and pretrained inputs": [
+      {
+        "question": "Does this component take outputs of other models as input (predictions, embeddings, predicted structures)?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "For each upstream model: name, version/checkpoint, layer and embedding size",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Model name",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Version / checkpoint",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Identifier or URL",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "recommended"
+          },
+          {
+            "question": "Layer / output used",
+            "answer": "Short text",
+            "tier": "recommended"
+          },
+          {
+            "question": "Embedding dimension",
+            "answer": "Whole number",
+            "tier": "recommended"
+          },
+          {
+            "question": "Access",
+            "answer": "Pick one",
+            "options": [
+              "Open weights",
+              "Closed / commercial API"
+            ],
+            "tier": "core"
+          },
+          {
+            "question": "Exact API model identifier",
+            "answer": "Short text",
+            "only_if": "Shown for closed / commercial API models.",
+            "tier": "core"
+          },
+          {
+            "question": "Access date",
+            "answer": "Date (YYYY, YYYY-MM or YYYY-MM-DD)",
+            "only_if": "Shown for closed / commercial API models.",
+            "tier": "core"
+          }
+        ],
+        "only_if": "Shown if upstream model outputs are used.",
+        "tier": "core"
+      },
+      {
+        "question": "How was the pretrained model adapted?",
+        "answer": "Pick one or more",
+        "options": [
+          "Zero-shot",
+          "Few-shot / in-context",
+          "Frozen embeddings + new head (linear probe)",
+          "Frozen features combined with other features",
+          "Partial fine-tuning",
+          "Full fine-tuning",
+          "Parameter-efficient fine-tuning (e.g. LoRA)",
+          "Continued pretraining",
+          "Prompting / prompt engineering",
+          "Not reported"
+        ],
+        "only_if": "Shown if this component is or uses a pretrained model.",
+        "tier": "core"
+      },
+      {
+        "question": "Is the similarity between the source and target domains described?",
+        "answer": "Pick one",
+        "options": [
+          "Quantified",
+          "Described qualitatively",
+          "Unable to assess",
+          "Not reported"
+        ],
+        "only_if": "Shown if this component is or uses a pretrained model.",
+        "tier": "optional"
+      },
+      {
+        "question": "How (e.g. sequence identity, protein family, embedding distance)?",
+        "answer": "Short text",
+        "only_if": "Shown if described.",
+        "tier": "optional"
+      }
+    ],
+    "Data encoding and preprocessing": [
+      {
+        "question": "How was the input encoded?",
+        "answer": "Pick one or more",
+        "options": [
+          "One-hot",
+          "k-mer counts",
+          "Physicochemical / handcrafted descriptors",
+          "Molecular fingerprints (e.g. Morgan)",
+          "Position-specific scoring matrix / MSA profile",
+          "Pretrained embedding",
+          "Learned end-to-end embedding",
+          "Tokenisation",
+          "Image patches / pixels",
+          "Graph representation",
+          "Raw tabular features",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Tokenisation scheme (e.g. per-residue, BPE, k-mer)",
+        "answer": "Short text",
+        "only_if": "Shown if tokenised.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Which preprocessing steps were applied?",
+        "answer": "Pick one or more",
+        "options": [
+          "Normalisation",
+          "Scaling / standardisation",
+          "Log / variance-stabilising transform",
+          "Batch correction",
+          "Missing-value imputation",
+          "Missing values removed",
+          "Filtering / QC",
+          "Resampling / class rebalancing",
+          "Augmentation",
+          "Dimensionality reduction",
+          "None",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Key parameters (thresholds, normalisation method, imputation method)",
+        "answer": "Free text",
+        "only_if": "Shown if preprocessing was applied.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Were all fitted preprocessing steps (scalers, imputers, batch correction, unsupervised steps such as PCA or clustering) fitted on training data only?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if preprocessing was applied.",
+        "tier": "core"
+      },
+      {
+        "question": "What was fitted, and on which split?",
+        "answer": "Short text",
+        "only_if": "Shown if preprocessing was applied.",
+        "tier": "optional"
+      },
+      {
+        "question": "For multimodal input, what integration strategy was used?",
+        "answer": "Pick one or more",
+        "options": [
+          "Early fusion",
+          "Intermediate / joint fusion",
+          "Late fusion",
+          "Hybrid / multi-stage fusion",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if two or more data modalities are used.",
+        "tier": "optional"
+      },
+      {
+        "question": "How were missing modalities handled?",
+        "answer": "Short text",
+        "only_if": "Shown if two or more data modalities are used.",
+        "tier": "optional"
+      },
+      {
+        "question": "What was the pretraining objective?",
+        "answer": "Pick one or more",
+        "options": [
+          "Masked modelling",
+          "Autoregressive / next-token",
+          "Contrastive",
+          "Reconstruction",
+          "Denoising",
+          "Multi-task",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if this work builds a pretrained / self-supervised model and this component is trained.",
+        "tier": "optional"
+      }
+    ],
+    "Parameters and hyperparameters": [
+      {
+        "question": "Total number of parameters",
+        "answer": "Whole number (or Not reported / Not applicable)",
+        "tier": "core"
+      },
+      {
+        "question": "Number of trainable parameters",
+        "answer": "Whole number (or Not reported / Not applicable)",
+        "tier": "core"
+      },
+      {
+        "question": "Model-size note for non-parametric or tree models (e.g. trees x depth)",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "How were the architecture and hyperparameters selected?",
+        "answer": "Pick one or more",
+        "options": [
+          "Defaults",
+          "Manual / trial and error",
+          "Grid search",
+          "Random search",
+          "Bayesian optimisation / AutoML",
+          "Adopted from prior work",
+          "Not reported"
+        ],
+        "only_if": "Shown if this component is trained or fine-tuned.",
+        "tier": "core"
+      }
+    ],
+    "Parameters and hyperparameters: Structural hyperparameters (unsupervised)": [
+      {
+        "question": "Values (e.g. number of clusters, resolution, latent dimensions, PCs, neighbours)",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Hyperparameter",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Value",
+            "answer": "Short text",
+            "tier": "core"
+          }
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "How were they chosen?",
+        "answer": "Pick one or more",
+        "options": [
+          "Default",
+          "Heuristic (e.g. elbow)",
+          "Internal validity index",
+          "Stability analysis",
+          "Biological prior",
+          "Tuned against labels / evaluation metric",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      }
+    ],
+    "Parameters and hyperparameters: Reward (reinforcement learning)": [
+      {
+        "question": "How is the reward function defined?",
+        "answer": "Free text",
+        "tier": "recommended"
+      },
+      {
+        "question": "Single- or multi-objective?",
+        "answer": "Pick one",
+        "options": [
+          "Single-objective",
+          "Multi-objective",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "How are the objectives combined and weighted?",
+        "answer": "Short text",
+        "only_if": "Shown if multi-objective.",
+        "tier": "recommended"
+      },
+      {
+        "question": "What safeguards are in place against reward hacking (proxy reward diverging from the biological objective)?",
+        "answer": "Free text",
+        "tier": "recommended"
+      }
+    ],
+    "Features": [
+      {
+        "question": "How many input features are there (the embedding dimension, if embeddings are the input)?",
+        "answer": "Whole number (or Not reported / Not applicable)",
+        "tier": "core"
+      },
+      {
+        "question": "Was feature selection performed?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Method",
+        "answer": "Short text",
+        "only_if": "Shown if feature selection was performed.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Was feature selection done on training data only?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if feature selection was performed.",
+        "tier": "core"
+      },
+      {
+        "question": "Number of features selected",
+        "answer": "Whole number",
+        "only_if": "Shown if feature selection was performed.",
+        "tier": "optional"
+      }
+    ],
+    "Fitting and regularisation": [
+      {
+        "question": "How were overfitting and underfitting assessed?",
+        "answer": "Pick one or more",
+        "options": [
+          "Training / validation curves",
+          "Train vs held-out performance gap",
+          "Variance across folds / runs",
+          "Comparison with a simpler baseline",
+          "Not assessed",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Which overfitting-prevention techniques were used?",
+        "answer": "Pick one or more",
+        "options": [
+          "Early stopping",
+          "Dropout",
+          "Weight decay / L1 / L2",
+          "Data augmentation",
+          "Tree depth / leaf constraints",
+          "Pruning",
+          "Ensembling / bagging",
+          "Feature selection",
+          "Batch normalisation",
+          "None",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      }
+    ],
+    "Training reproducibility": [
+      {
+        "question": "Were random seeds fixed and reported?",
+        "answer": "Pick one",
+        "options": [
+          "Fixed and reported",
+          "Fixed, not reported",
+          "Several seeds, all reported",
+          "Not fixed",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      }
+    ],
+    "Training reproducibility: Federated learning": [
+      {
+        "question": "Number of clients / sites",
+        "answer": "Whole number",
+        "tier": "recommended"
+      },
+      {
+        "question": "Aggregation method",
+        "answer": "Pick one",
+        "options": [
+          "FedAvg",
+          "FedProx",
+          "Secure aggregation",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Heterogeneity across clients",
+        "answer": "Short text",
+        "tier": "recommended"
+      }
+    ],
+    "Availability of configuration": [
+      {
+        "question": "Are the hyperparameters and training schedule reported?",
+        "answer": "Pick one",
+        "options": [
+          "Full configuration file released",
+          "Complete in paper / supplement",
+          "Partial",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "What is missing?",
+        "answer": "Short text",
+        "only_if": "Shown if only partially reported.",
+        "tier": "optional"
+      },
+      {
+        "question": "Where is the configuration released?",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Persistent identifier or URL (DOI, accession, repository URL)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Repository / archive",
+            "answer": "Pick one",
+            "options": [
+              "Zenodo",
+              "Figshare",
+              "GitHub",
+              "GitLab / Codeberg",
+              "Software Heritage",
+              "Hugging Face",
+              "EMBL-EBI / ENA archive",
+              "PDB / wwPDB",
+              "bio.tools",
+              "WorkflowHub",
+              "Docker Hub / quay.io",
+              "BioImage Model Zoo",
+              "Kaggle",
+              "Institutional repository",
+              "Journal supplement",
+              "Other (specify)"
+            ],
+            "tier": "recommended"
+          },
+          {
+            "question": "Version, release or tag",
+            "answer": "Short text",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if a configuration file is released.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Under what licence(s)? Use SPDX identifiers; several are allowed if parts differ.",
+        "answer": "Licence(s): SPDX IDs, or Inherited from source / Not stated / Proprietary / Other",
+        "only_if": "Shown if a configuration file is released.",
+        "tier": "recommended"
+      }
+    ]
+  },
+  "Model (once per model component)": {
+    "Explainability": [
+      {
+        "question": "How interpretable is the model?",
+        "answer": "Pick one",
+        "options": [
+          "Interpretable by design (e.g. linear model, rules, shallow tree)",
+          "Black box with post-hoc explanation",
+          "Black box, no explanation",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "What does the explanation cover?",
+        "answer": "Pick one or more",
+        "options": [
+          "Global (feature importance across the dataset)",
+          "Local (per-prediction)",
+          "Not reported"
+        ],
+        "only_if": "Shown if explained.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Which explanation method(s) were used?",
+        "answer": "Pick one or more",
+        "options": [
+          "Model coefficients / rules (inherent)",
+          "SHAP",
+          "Integrated gradients",
+          "Attention analysis",
+          "Saliency / gradient maps",
+          "LIME",
+          "Permutation importance",
+          "Embedding probing",
+          "In-silico mutagenesis / perturbation",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if explained.",
+        "tier": "optional"
+      },
+      {
+        "question": "How was the explanation checked?",
+        "answer": "Pick one or more",
+        "options": [
+          "Not checked",
+          "Consistent with known biology / literature",
+          "Evaluated by domain experts",
+          "Confirmed by perturbation, wet-lab or clinical follow-up"
+        ],
+        "only_if": "Shown if explained.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Where is a typical example shown (figure, section, or persistent link)?",
+        "answer": "Short text",
+        "only_if": "Shown if explained.",
+        "tier": "optional"
+      }
+    ],
+    "Output": [
+      {
+        "question": "What does the model output?",
+        "answer": "Pick one or more",
+        "options": [
+          "Class label",
+          "Class probability / score",
+          "Continuous value",
+          "Per-position labels (per residue / base / pixel)",
+          "Ranking / prioritised list",
+          "Cluster assignment",
+          "Embedding / representation",
+          "3D structure",
+          "Generated sequence / molecule",
+          "Segmentation mask",
+          "Image",
+          "Graph / network",
+          "Effect / variant score",
+          "Action / policy",
+          "Text",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "What does the output mean biologically, and in what unit (e.g. binding affinity in nM)?",
+        "answer": "Short text",
+        "tier": "recommended"
+      },
+      {
+        "question": "If there are several outputs, which one is evaluated?",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Does the model give a per-prediction uncertainty or confidence?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "How is it produced?",
+        "answer": "Pick one",
+        "options": [
+          "Probabilistic output",
+          "Ensemble variance",
+          "Monte Carlo dropout",
+          "Conformal prediction",
+          "Bayesian posterior",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if uncertainty is provided.",
+        "tier": "optional"
+      },
+      {
+        "question": "Is it calibrated?",
+        "answer": "Pick one",
+        "options": [
+          "Calibrated and assessed",
+          "Assessed, not calibrated",
+          "Not assessed",
+          "Not reported"
+        ],
+        "only_if": "Shown if uncertainty is provided.",
+        "tier": "recommended"
+      }
+    ],
+    "Execution and compute: Prediction (inference) cost": [
+      {
+        "question": "How long does a representative prediction take?",
+        "answer": "Number",
+        "tier": "recommended"
+      },
+      {
+        "question": "Unit",
+        "answer": "Pick one",
+        "options": [
+          "milliseconds",
+          "seconds",
+          "minutes",
+          "hours"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "For what input size?",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "On what hardware?",
+        "answer": "Pick one",
+        "options": [
+          "CPU desktop / laptop",
+          "Single GPU",
+          "Multi-GPU / HPC",
+          "Cloud API / hosted",
+          "Mobile / edge device",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Processor / GPU model",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Memory needed (RAM or GPU memory, GB)",
+        "answer": "Number",
+        "tier": "optional"
+      }
+    ],
+    "Execution and compute": [
+      {
+        "question": "What compute did training need? One row per hardware type.",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Processor type",
+            "answer": "Pick one",
+            "options": [
+              "CPU",
+              "GPU",
+              "TPU / other accelerator"
+            ],
+            "tier": "core"
+          },
+          {
+            "question": "Model",
+            "answer": "Short text",
+            "tier": "recommended"
+          },
+          {
+            "question": "Number of devices",
+            "answer": "Whole number",
+            "tier": "optional"
+          },
+          {
+            "question": "Device-hours",
+            "answer": "Number",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if this component is trained or fine-tuned.",
+        "tier": "recommended"
+      }
+    ],
+    "Execution and compute: Energy and carbon (optional)": [
+      {
+        "question": "Estimated energy (kWh)",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "Estimated emissions (kg CO2e)",
+        "answer": "Number",
+        "tier": "optional"
+      },
+      {
+        "question": "How estimated (tool or calculation)",
+        "answer": "Short text",
+        "tier": "optional"
+      }
+    ],
+    "Availability of software and model": [
+      {
+        "question": "Is the source code released?",
+        "answer": "Pick one",
+        "options": [
+          "Full code released (training and inference)",
+          "Inference code only",
+          "Under embargo (release planned)",
+          "On request",
+          "Not released",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Is the trained model released?",
+        "answer": "Pick one",
+        "options": [
+          "Public, open",
+          "Gated / controlled access",
+          "API access only",
+          "Restricted (TRE / SPE)",
+          "Not released",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Why is the trained model not openly released?",
+        "answer": "Pick one",
+        "options": [
+          "Privacy / patient data",
+          "Licence restrictions",
+          "Commercial",
+          "Size / hosting",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if not openly released.",
+        "tier": "optional"
+      },
+      {
+        "question": "In what format(s) is the trained model released?",
+        "answer": "Pick one or more",
+        "options": [
+          "ONNX",
+          "safetensors",
+          "PyTorch checkpoint",
+          "TensorFlow SavedModel / Keras",
+          "joblib / pickle",
+          "PMML",
+          "GGUF",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if the model is released.",
+        "tier": "optional"
+      },
+      {
+        "question": "How can the method be run?",
+        "answer": "Pick one or more",
+        "options": [
+          "Command-line tool",
+          "Package (PyPI, Bioconda, CRAN, Bioconductor)",
+          "Container (Docker)",
+          "Container (Apptainer / Singularity)",
+          "Web server",
+          "Hosted API",
+          "Workflow (Galaxy, Nextflow, Snakemake, CWL)",
+          "Notebook",
+          "Standalone executable",
+          "Source only (must be built)",
+          "None",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "What documentation is provided?",
+        "answer": "Pick one or more",
+        "options": [
+          "Usage documentation",
+          "Example / test data",
+          "Tutorial",
+          "None",
+          "Not reported"
+        ],
+        "tier": "optional"
+      },
+      {
+        "question": "Is the software environment specified?",
+        "answer": "Pick one",
+        "options": [
+          "Pinned lock file / requirements",
+          "Conda environment file",
+          "Container image",
+          "Unpinned dependency list",
+          "None",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Language, key library and GPU driver / CUDA versions",
+        "answer": "Short text",
+        "tier": "recommended"
+      },
+      {
+        "question": "Are intermediate artefacts needed to rerun the model (e.g. precomputed embeddings, MSAs, feature files) released?",
+        "answer": "Pick one",
+        "options": [
+          "Released",
+          "Partially released",
+          "Not released",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Where is the code released?",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Persistent identifier or URL (DOI, accession, repository URL)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Repository / archive",
+            "answer": "Pick one",
+            "options": [
+              "Zenodo",
+              "Figshare",
+              "GitHub",
+              "GitLab / Codeberg",
+              "Software Heritage",
+              "Hugging Face",
+              "EMBL-EBI / ENA archive",
+              "PDB / wwPDB",
+              "bio.tools",
+              "WorkflowHub",
+              "Docker Hub / quay.io",
+              "BioImage Model Zoo",
+              "Kaggle",
+              "Institutional repository",
+              "Journal supplement",
+              "Other (specify)"
+            ],
+            "tier": "recommended"
+          },
+          {
+            "question": "Version, release or tag",
+            "answer": "Short text",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if code is released.",
+        "tier": "core"
+      },
+      {
+        "question": "Under what licence(s)? Use SPDX identifiers; several are allowed if parts differ.",
+        "answer": "Licence(s): SPDX IDs, or Inherited from source / Not stated / Proprietary / Other",
+        "only_if": "Shown if code is released.",
+        "tier": "core"
+      },
+      {
+        "question": "Where is the trained model released?",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Persistent identifier or URL (DOI, accession, repository URL)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Repository / archive",
+            "answer": "Pick one",
+            "options": [
+              "Zenodo",
+              "Figshare",
+              "GitHub",
+              "GitLab / Codeberg",
+              "Software Heritage",
+              "Hugging Face",
+              "EMBL-EBI / ENA archive",
+              "PDB / wwPDB",
+              "bio.tools",
+              "WorkflowHub",
+              "Docker Hub / quay.io",
+              "BioImage Model Zoo",
+              "Kaggle",
+              "Institutional repository",
+              "Journal supplement",
+              "Other (specify)"
+            ],
+            "tier": "recommended"
+          },
+          {
+            "question": "Version, release or tag",
+            "answer": "Short text",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if the model is available.",
+        "tier": "core"
+      },
+      {
+        "question": "Under what licence(s)? Use SPDX identifiers; several are allowed if parts differ.",
+        "answer": "Licence(s): SPDX IDs, or Inherited from source / Not stated / Proprietary / Other",
+        "only_if": "Shown if the model is available.",
+        "tier": "core"
+      },
+      {
+        "question": "Where are the intermediate artefacts released?",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Persistent identifier or URL (DOI, accession, repository URL)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Repository / archive",
+            "answer": "Pick one",
+            "options": [
+              "Zenodo",
+              "Figshare",
+              "GitHub",
+              "GitLab / Codeberg",
+              "Software Heritage",
+              "Hugging Face",
+              "EMBL-EBI / ENA archive",
+              "PDB / wwPDB",
+              "bio.tools",
+              "WorkflowHub",
+              "Docker Hub / quay.io",
+              "BioImage Model Zoo",
+              "Kaggle",
+              "Institutional repository",
+              "Journal supplement",
+              "Other (specify)"
+            ],
+            "tier": "recommended"
+          },
+          {
+            "question": "Version, release or tag",
+            "answer": "Short text",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if released.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Under what licence(s)? Use SPDX identifiers; several are allowed if parts differ.",
+        "answer": "Licence(s): SPDX IDs, or Inherited from source / Not stated / Proprietary / Other",
+        "only_if": "Shown if released.",
+        "tier": "recommended"
+      }
+    ]
+  },
+  "Evaluation (once per evaluation)": {
+    "Evaluation": [
+      {
+        "question": "Evaluation ID (EV1, EV2, ...)",
+        "answer": "ID",
+        "tier": "core"
+      },
+      {
+        "question": "Which component(s) are evaluated?",
+        "answer": "Pick one or more of this entry's model components (C1, C2, ...)",
+        "tier": "core"
+      },
+      {
+        "question": "Which split scheme does it use?",
+        "answer": "Pick one or more of this entry's split schemes (S1, ...)",
+        "tier": "recommended"
+      },
+      {
+        "question": "Which dataset(s) is it evaluated on?",
+        "answer": "Pick one or more of this entry's datasets (D1, D2, ...)",
+        "tier": "core"
+      }
+    ],
+    "Evaluation method": [
+      {
+        "question": "How was the method evaluated?",
+        "answer": "Pick one or more",
+        "options": [
+          "k-fold cross-validation",
+          "Nested cross-validation",
+          "Grouped / leave-group-out cross-validation",
+          "Held-out internal test set",
+          "Independent external dataset / cohort",
+          "Similarity-stratified evaluation",
+          "Temporal / prospective",
+          "Community blind challenge (e.g. CASP, CAID, DREAM)",
+          "Simulation",
+          "Wet-lab validation",
+          "Orthogonal assay",
+          "Expert review",
+          "Known biological markers / priors",
+          "Automated / LLM-as-judge evaluation",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "What defines a group (e.g. protein family, patient, species)?",
+        "answer": "Short text",
+        "only_if": "Shown for grouped cross-validation.",
+        "tier": "recommended"
+      },
+      {
+        "question": "At what level(s) was performance measured?",
+        "answer": "Pick one or more",
+        "options": [
+          "Data point",
+          "Sample",
+          "Individual / patient",
+          "Site / batch",
+          "Time",
+          "Chromosome / genomic region",
+          "Protein family",
+          "Sequence-similarity cluster",
+          "Structure-similarity cluster",
+          "Chemical scaffold",
+          "Species / taxon",
+          "Publication / source study",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "How were predictions aggregated across levels?",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Which unit was treated as independent for confidence intervals and tests?",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "In which setting was the pretrained model evaluated?",
+        "answer": "Pick one or more",
+        "options": [
+          "Zero-shot",
+          "Few-shot / in-context",
+          "Linear probe on frozen embeddings",
+          "Frozen features combined with other features",
+          "Fine-tuned",
+          "Not reported"
+        ],
+        "only_if": "Shown if a pretrained or foundation model is used.",
+        "tier": "core"
+      },
+      {
+        "question": "Was representation quality evaluated separately from downstream performance?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if a pretrained or foundation model is used.",
+        "tier": "optional"
+      },
+      {
+        "question": "Without ground-truth labels, how were results validated against biology?",
+        "answer": "Pick one or more",
+        "options": [
+          "Known labels / markers",
+          "Positive / negative controls",
+          "Orthogonal assay",
+          "Wet-lab follow-up",
+          "External cohort replication",
+          "Consistency with literature / pathways",
+          "Expert consensus",
+          "Simulation",
+          "None",
+          "Not reported"
+        ],
+        "only_if": "Shown for unsupervised, self-supervised, generative or representation-learning work.",
+        "tier": "core"
+      },
+      {
+        "question": "Supporting references, figures or links",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Reference (DOI, URL, figure)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Note",
+            "answer": "Short text",
+            "tier": "optional"
+          }
+        ],
+        "only_if": "Shown if validated against biology.",
+        "tier": "recommended"
+      },
+      {
+        "question": "How was the stability of discovered structure (e.g. clusters) assessed?",
+        "answer": "Pick one or more",
+        "options": [
+          "Resampling / bootstrap",
+          "Random-seed variation",
+          "External cohort replication",
+          "Hyperparameter sensitivity",
+          "Convergence checks",
+          "None",
+          "Not reported"
+        ],
+        "only_if": "Shown for clustering.",
+        "tier": "recommended"
+      }
+    ],
+    "Evaluation method: LLM-as-judge details": [
+      {
+        "question": "Judge model and version",
+        "answer": "Short text",
+        "tier": "recommended"
+      },
+      {
+        "question": "Where is the judging prompt?",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "tier": "recommended"
+      },
+      {
+        "question": "Agreement with human assessment",
+        "answer": "Short text",
+        "tier": "recommended"
+      }
+    ],
+    "Evaluation method: Simulation": [
+      {
+        "question": "Simulator name",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Version",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "How was its realism assessed (incl. population skew of virtual cohorts)?",
+        "answer": "Free text",
+        "tier": "optional"
+      },
+      {
+        "question": "Was the model also tested on real data?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "optional"
+      }
+    ],
+    "Evaluation method: Invalid, implausible or confidently wrong outputs": [
+      {
+        "question": "Were invalid, implausible or confidently wrong outputs assessed (e.g. impossible structures, hallucinated text)?",
+        "answer": "Pick one",
+        "options": [
+          "Assessed and quantified",
+          "Assessed qualitatively",
+          "Not assessed",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "How?",
+        "answer": "Pick one or more",
+        "options": [
+          "Comparison to known ground truth",
+          "Validity / physical plausibility checks",
+          "Novelty / memorisation vs training set",
+          "Blind community challenge",
+          "Experimental testing",
+          "Expert review",
+          "LLM-as-judge (with human agreement)",
+          "Confidence calibration / thresholds",
+          "Analysis of confident errors",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "only_if": "Shown if assessed.",
+        "tier": "recommended"
+      },
+      {
+        "question": "How often did they occur (%)?",
+        "answer": "Number",
+        "only_if": "Shown if quantified.",
+        "tier": "optional"
+      },
+      {
+        "question": "In which scenarios?",
+        "answer": "Short text",
+        "only_if": "Shown if assessed.",
+        "tier": "optional"
+      },
+      {
+        "question": "Are safeguards in place to prevent or flag unreliable outputs?",
+        "answer": "Pick one or more",
+        "options": [
+          "Confidence threshold",
+          "Abstain / 'unknown' output",
+          "Out-of-distribution detector",
+          "Post-hoc validity filter",
+          "None",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "optional"
+      }
+    ],
+    "Performance measures": [
+      {
+        "question": "Which metrics are reported? One row per metric (and per dataset).",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Metric",
+            "answer": "Pick one",
+            "options": [
+              "Classification: AUROC",
+              "Classification: AUPRC",
+              "Classification: MCC",
+              "Classification: F1",
+              "Classification: accuracy",
+              "Classification: balanced accuracy",
+              "Classification: precision",
+              "Classification: recall / sensitivity",
+              "Classification: specificity",
+              "Regression: Pearson r",
+              "Regression: Spearman rho",
+              "Regression: RMSE",
+              "Regression: MAE",
+              "Regression: R²",
+              "Ranking: top-k accuracy",
+              "Ranking: enrichment factor",
+              "Ranking: NDCG",
+              "Ranking: precision@k",
+              "Survival: C-index",
+              "Survival: integrated Brier score",
+              "Survival: time-dependent AUC",
+              "Clustering vs labels: ARI",
+              "Clustering vs labels: NMI",
+              "Clustering, internal: silhouette",
+              "Clustering, internal: Calinski-Harabasz",
+              "Clustering, internal: Davies-Bouldin",
+              "Reconstruction error",
+              "Imaging: Dice",
+              "Imaging: IoU",
+              "Imaging: Hausdorff distance",
+              "Structure: TM-score",
+              "Structure: lDDT",
+              "Structure: GDT",
+              "Structure: RMSD",
+              "Generative: validity",
+              "Generative: novelty",
+              "Generative: uniqueness / diversity",
+              "Generative: perplexity",
+              "Generative: distribution distance (e.g. FID-type)",
+              "Text: factual correctness",
+              "Text: faithfulness",
+              "Text: BLEU / ROUGE",
+              "RL: episodic / cumulative reward",
+              "Calibration: ECE",
+              "Calibration: Brier score",
+              "Other (specify)"
+            ],
+            "tier": "core"
+          },
+          {
+            "question": "Reported value",
+            "answer": "Number",
+            "tier": "optional"
+          },
+          {
+            "question": "Dataset",
+            "answer": "Pick one of this entry's datasets (D1, D2, ...)",
+            "tier": "optional"
+          }
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Class balance of the test data (important for ROC-based metrics)",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Which community guideline or standard benchmark defined the metrics, if any?",
+        "answer": "Short text",
+        "tier": "optional"
+      },
+      {
+        "question": "Reference for the guideline or benchmark",
+        "answer": "Identifier or link (DOI, accession, URL)",
+        "tier": "optional"
+      },
+      {
+        "question": "Where does the model fail? How is performance broken down?",
+        "answer": "Pick one or more",
+        "options": [
+          "Per subgroup (e.g. species, family, site)",
+          "By similarity / distance to training data",
+          "Difficulty tiers (e.g. easy / medium / hard)",
+          "Out-of-distribution test set",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "optional"
+      },
+      {
+        "question": "Subgroup or distance definitions, thresholds and group sizes",
+        "answer": "Short text",
+        "only_if": "Shown if a breakdown is reported.",
+        "tier": "optional"
+      }
+    ],
+    "Comparison": [
+      {
+        "question": "Was the method compared with published methods?",
+        "answer": "Pick one",
+        "options": [
+          "Yes, on a public benchmark",
+          "Yes, on own data only",
+          "No suitable benchmark or method exists",
+          "Not compared",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Benchmark(s) used",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Benchmark name",
+            "answer": "Short text",
+            "tier": "core"
+          },
+          {
+            "question": "Identifier or URL",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if a public benchmark was used.",
+        "tier": "recommended"
+      },
+      {
+        "question": "How were the other methods' results obtained?",
+        "answer": "Pick one",
+        "options": [
+          "Re-run on the same splits with comparable tuning",
+          "Re-run with default settings",
+          "Numbers copied from publications",
+          "Mixed",
+          "Not reported"
+        ],
+        "only_if": "Shown if compared.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Was overlap between benchmark test data and the model's training or pretraining data checked?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if compared.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Was it compared with simpler baselines, and which ones?",
+        "answer": "Pick one or more",
+        "options": [
+          "Random / majority class",
+          "Linear / logistic regression",
+          "Tree-based model",
+          "Nearest neighbour",
+          "MLP",
+          "Template / homology-based",
+          "One-hot vs learned embedding",
+          "Trained from scratch (vs transfer / foundation model)",
+          "Default-parameter version",
+          "None",
+          "Other (specify)",
+          "Not reported"
+        ],
+        "tier": "core"
+      }
+    ],
+    "Confidence": [
+      {
+        "question": "How is the uncertainty of the metrics reported?",
+        "answer": "Pick one",
+        "options": [
+          "Confidence intervals",
+          "SD / SE across folds or runs",
+          "Both",
+          "None",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "How was it estimated?",
+        "answer": "Pick one or more",
+        "options": [
+          "Bootstrap",
+          "Across seeds",
+          "Across folds",
+          "Analytical",
+          "Not reported"
+        ],
+        "only_if": "Shown if uncertainty is reported.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Are superiority claims statistically supported?",
+        "answer": "Pick one",
+        "options": [
+          "Tested, significant",
+          "Tested, not significant",
+          "Claim made without a test",
+          "No superiority claim",
+          "Not reported"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Which test?",
+        "answer": "Short text",
+        "only_if": "Shown if tested.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Was a correction for multiple comparisons applied?",
+        "answer": "Pick one",
+        "options": [
+          "Applied",
+          "Not applied",
+          "Not needed (single comparison)",
+          "Not reported"
+        ],
+        "only_if": "Shown if tested.",
+        "tier": "recommended"
+      },
+      {
+        "question": "How many independent training runs or seeds underlie the reported results?",
+        "answer": "Whole number (or Not reported / Not applicable)",
+        "tier": "recommended"
+      },
+      {
+        "question": "What differed between runs?",
+        "answer": "Pick one or more",
+        "options": [
+          "Initial weights / seed",
+          "Data order",
+          "Data split",
+          "Hyperparameters",
+          "Not reported"
+        ],
+        "tier": "optional"
+      },
+      {
+        "question": "How reliable is the ground truth used for evaluation?",
+        "answer": "Pick one or more",
+        "options": [
+          "Inter-annotator agreement quantified (e.g. Cohen's kappa)",
+          "Agreement between experimental replicates",
+          "Label noise / variability described",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Are the limitations of the evaluation stated?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "optional"
+      },
+      {
+        "question": "Main limitations (ground-truth quality, changing label definitions, benchmark coverage)",
+        "answer": "Free text",
+        "only_if": "Shown if limitations are stated.",
+        "tier": "optional"
+      }
+    ],
+    "Availability of evaluation": [
+      {
+        "question": "Are the raw predictions and evaluation files released?",
+        "answer": "Pick one",
+        "options": [
+          "Public",
+          "On request",
+          "Not released",
+          "Not reported"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Are per-item predictions mapped to dataset entry IDs?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if predictions are available.",
+        "tier": "recommended"
+      },
+      {
+        "question": "Are fold and run identifiers included?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if predictions are mapped to entry IDs.",
+        "tier": "optional"
+      },
+      {
+        "question": "Is the evaluation and statistics code released?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Does one script or workflow reproduce the paper's tables and figures?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "only_if": "Shown if evaluation code is released.",
+        "tier": "optional"
+      },
+      {
+        "question": "Where are the predictions and evaluation code released?",
+        "answer": "Table: add one row per item",
+        "columns": [
+          {
+            "question": "Persistent identifier or URL (DOI, accession, repository URL)",
+            "answer": "Identifier or link (DOI, accession, URL)",
+            "tier": "core"
+          },
+          {
+            "question": "Repository / archive",
+            "answer": "Pick one",
+            "options": [
+              "Zenodo",
+              "Figshare",
+              "GitHub",
+              "GitLab / Codeberg",
+              "Software Heritage",
+              "Hugging Face",
+              "EMBL-EBI / ENA archive",
+              "PDB / wwPDB",
+              "bio.tools",
+              "WorkflowHub",
+              "Docker Hub / quay.io",
+              "BioImage Model Zoo",
+              "Kaggle",
+              "Institutional repository",
+              "Journal supplement",
+              "Other (specify)"
+            ],
+            "tier": "recommended"
+          },
+          {
+            "question": "Version, release or tag",
+            "answer": "Short text",
+            "tier": "recommended"
+          }
+        ],
+        "only_if": "Shown if predictions or evaluation code are released.",
+        "tier": "core"
+      },
+      {
+        "question": "Under what licence(s)? Use SPDX identifiers; several are allowed if parts differ.",
+        "answer": "Licence(s): SPDX IDs, or Inherited from source / Not stated / Proprietary / Other",
+        "only_if": "Shown if predictions or evaluation code are released.",
+        "tier": "core"
+      }
+    ],
+    "Availability of evaluation: Prompts and sampling settings": [
+      {
+        "question": "Are the prompts released?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "recommended"
+      },
+      {
+        "question": "Sampling settings (temperature, top-p, number of samples)",
+        "answer": "Short text",
+        "tier": "recommended"
+      }
+    ]
+  },
+  "Publication profile (asked first; decides which questions are shown)": {
+    "Profile": [
+      {
+        "question": "Which learning paradigm(s) does the method use?",
+        "answer": "Pick one or more",
+        "options": [
+          "Supervised",
+          "Semi-supervised",
+          "Weakly supervised / multiple-instance learning",
+          "Self-supervised",
+          "Unsupervised",
+          "Reinforcement learning",
+          "Transfer learning / fine-tuning",
+          "Generative modelling",
+          "Federated learning",
+          "Zero- or few-shot use of a pretrained model",
+          "Other (specify)"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "What task type(s) does the method perform?",
+        "answer": "Pick one or more",
+        "options": [
+          "Binary classification",
+          "Multi-class classification",
+          "Multi-label classification",
+          "Regression",
+          "Ordinal prediction",
+          "Survival / time-to-event",
+          "Clustering",
+          "Dimensionality reduction / embedding",
+          "Representation learning (pretraining)",
+          "Segmentation / dense prediction",
+          "Object or event detection",
+          "Structure prediction",
+          "Sequence / molecule / text generation",
+          "Ranking / retrieval / prioritisation",
+          "Anomaly detection",
+          "Policy learning / control",
+          "Other (specify)"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Which biological domain(s) and data modality(ies) are used?",
+        "answer": "Pick one or more",
+        "options": [
+          "Protein sequence",
+          "Nucleic acid sequence",
+          "Macromolecular structure",
+          "Bulk omics",
+          "Single-cell omics",
+          "Spatial omics",
+          "Microscopy / bioimaging",
+          "Histopathology",
+          "Medical imaging",
+          "Clinical / EHR data",
+          "Small molecules / chemistry",
+          "Text / literature",
+          "Ecology / environmental data",
+          "Other (specify)"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Does the method use or produce a pretrained / foundation model?",
+        "answer": "Pick one",
+        "options": [
+          "No",
+          "Uses an existing pretrained model",
+          "Builds a new pretrained model",
+          "Both"
+        ],
+        "tier": "core"
+      },
+      {
+        "question": "Is the method made of more than one separately trained or configured model or step (pipeline, ensemble, multi-model)?",
+        "answer": "Pick one",
+        "options": [
+          "Yes",
+          "No",
+          "Not reported",
+          "Not applicable"
+        ],
+        "tier": "core"
+      }
+    ]
+  }
+}
