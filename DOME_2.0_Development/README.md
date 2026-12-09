@@ -1,5 +1,8 @@
 # DOME 2.0 development
 
-Work towards **DOME 2.0**. This folder is separate from the released schemas in [`releases/`](../releases/) and changes nothing in them.
+The 108 DOME 2.0 questions, exactly as in the review Google Forms.
 
-[`schema/`](schema/) holds the 108 DOME 2.0 questions **exactly as sent in the four review Google Forms** (Data, Optimisation, Model, Evaluation), a JSON Schema for answering them, an empty template and a possible-values file. Start with [`schema/README.md`](schema/README.md).
+- [`schema/dome2-questions.json`](schema/dome2-questions.json): the questions, with answer formats and options
+- [`schema/dome2-entry-schema.json`](schema/dome2-entry-schema.json): the schema
+- [`schema/dome2-entry-template.json`](schema/dome2-entry-template.json): empty template
+- [`schema/dome2-entry-annotated.json`](schema/dome2-entry-annotated.json): template with the possible values
